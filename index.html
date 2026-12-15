@@ -33,6 +33,7 @@
       --svg-c2: #8ec4e8;
       --svg-c3: #5b99c4;
       --svg-stroke: #4c86b0;
+      --logo-filter: none;
     }
 
     body.theme-golden {
@@ -60,6 +61,7 @@
       --svg-c2: #d6b160;
       --svg-c3: #a67c2c;
       --svg-stroke: #8c651b;
+      --logo-filter: none;
     }
 
     * {
@@ -267,7 +269,7 @@
       background: #2fa36b;
     }
 
-    /* ================= APP SHELL (DASHBOARD) ================= */
+    /* ================= APP SHELL ================= */
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -290,7 +292,7 @@
 
     /* Left Sidebar */
     .sidebar {
-      width: 215px;
+      width: 220px;
       flex-shrink: 0;
       background: var(--sidebar-bg);
       backdrop-filter: blur(22px);
@@ -314,10 +316,11 @@
     }
 
     .sidebar-logo-img {
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+      filter: var(--logo-filter) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+      transition: filter 0.3s ease;
     }
 
     .sidebar-brand-tag {
@@ -431,13 +434,80 @@
       min-width: 0;
     }
 
+    /* Updates Banner at the Top */
+    .updates-bar-wrap {
+      padding: 10px 24px 0;
+      display: flex;
+      justify-content: center;
+      direction: rtl;
+    }
+
+    .updates-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      box-shadow: var(--shadow-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 100%;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .updates-pill.collapsed {
+      padding: 4px 10px;
+      gap: 6px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .updates-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .updates-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 65vw;
+    }
+
+    .updates-toggle-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-pill);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 15px 24px;
+      padding: 14px 24px;
       border-bottom: 1px solid var(--border-outer);
       background: rgba(255, 255, 255, 0.3);
       backdrop-filter: blur(14px);
@@ -540,6 +610,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      font-size: 17px;
     }
 
     .pro-icon-inline svg {
@@ -548,7 +619,7 @@
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
     }
 
-    /* List Dropdown matching screenshot */
+    /* List Dropdown */
     .list-dropdown {
       position: absolute;
       top: calc(100% + 10px);
@@ -614,7 +685,7 @@
       margin: 0 auto;
     }
 
-    /* Bento Grid matching screenshots */
+    /* Bento Grid */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -673,7 +744,7 @@
       justify-content: center;
       box-shadow: var(--shadow-soft);
       flex-shrink: 0;
-      font-size: 20px;
+      font-size: 21px;
     }
 
     .card-icon-badge svg {
@@ -890,6 +961,115 @@
       resize: vertical;
     }
 
+    /* Emoji & Icon Picker Grid */
+    .emoji-picker-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 185px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+
+    .emoji-pick-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-outer);
+      background: var(--surface-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+
+    .emoji-pick-btn:hover,
+    .emoji-pick-btn.selected {
+      transform: scale(1.08);
+      border-color: var(--accent-2);
+      background: var(--accent-pill);
+    }
+
+    .emoji-pick-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Color Customizer in Settings */
+    .color-customizer-box {
+      margin-top: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-outer);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .color-pickers-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .color-input-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+
+    .color-input-card input[type="color"] {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .preset-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      font-family: 'Tajawal', 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
     .btn-primary {
       min-height: 42px;
       padding: 10px 16px;
@@ -984,7 +1164,6 @@
     }
 
     /* ================= FULL RESPONSIVE BREAKPOINTS ================= */
-    /* iPad / Tablet Landscape & Small Laptops */
     @media (max-width: 1120px) {
       .sidebar { width: 190px; }
       .span-2 { grid-column: span 4; }
@@ -994,7 +1173,6 @@
       .span-6 { grid-column: span 6; }
     }
 
-    /* iPad Portrait / Large Tablets */
     @media (max-width: 860px) {
       .sidebar {
         position: fixed;
@@ -1004,55 +1182,25 @@
         width: 235px;
         transition: left 0.26s ease;
       }
-      .sidebar.open {
-        left: 0;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
+      .sidebar.open { left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
       .span-2 { grid-column: span 6; }
       .span-3 { grid-column: span 6; }
       .span-4 { grid-column: span 12; }
       .span-6 { grid-column: span 12; }
     }
 
-    /* Mobile Phones (Small & Large) */
     @media (max-width: 560px) {
-      .topbar {
-        padding: 10px 12px;
-        gap: 10px;
-      }
-      .topbar-left {
-        width: 100%;
-      }
-      .search-box {
-        max-width: none;
-      }
-      .topbar-nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 4px;
-      }
-      .top-nav-btn {
-        padding: 6px 10px;
-        font-size: 12.5px;
-        gap: 5px;
-      }
-      .list-dropdown {
-        right: auto;
-        left: 0;
-        width: 215px;
-      }
-      .bento-grid > * {
-        grid-column: span 12 !important;
-      }
-      .bento-card {
-        min-height: 125px;
-        border-radius: 18px;
-      }
-      .admin-grid {
-        grid-template-columns: 1fr;
-      }
+      .updates-bar-wrap { padding: 8px 12px 0; }
+      .topbar { padding: 10px 12px; gap: 10px; }
+      .topbar-left { width: 100%; }
+      .search-box { max-width: none; }
+      .topbar-nav { width: 100%; justify-content: space-between; gap: 4px; }
+      .top-nav-btn { padding: 6px 10px; font-size: 12.5px; gap: 5px; }
+      .list-dropdown { right: auto; left: 0; width: 215px; }
+      .bento-grid > * { grid-column: span 12 !important; }
+      .bento-card { min-height: 125px; border-radius: 18px; }
+      .admin-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1082,7 +1230,7 @@
           <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required />
         </div>
 
-        <button type="submit" class="login-btn">Login</button>
+        <button id="loginSubmitBtn" type="submit" class="login-btn">Login</button>
       </form>
 
       <div id="loginError" class="login-error hidden">اسم المستخدم أو كلمة المرور غير صحيحة</div>
@@ -1118,6 +1266,9 @@
 
     <!-- Main Content -->
     <div class="main-area">
+      <!-- Top Updates Message Banner -->
+      <div id="updatesBarWrap" class="updates-bar-wrap hidden"></div>
+
       <header class="topbar">
         <div class="topbar-left">
           <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Menu">☰</button>
@@ -1183,7 +1334,7 @@
     let db = null;
     let firebaseReady = false;
     const DB_PATH = "winter_clans_site_v1";
-    const LOCAL_STORAGE_KEY = "winter_clans_state_v2";
+    const LOCAL_STORAGE_KEY = "winter_clans_state_v3";
 
     // ================= PRO 3D EMBOSSED SVG ICONS =================
     const PRO_ICONS = {
@@ -1206,21 +1357,85 @@
       "users-3": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gU3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="7.5" r="3" fill="url(#gU3)" stroke="var(--svg-stroke)" stroke-width="1.1"/><circle cx="6" cy="9.5" r="2.3" fill="url(#gU3)" stroke="var(--svg-stroke)" stroke-width="1.1"/><circle cx="18" cy="9.5" r="2.3" fill="url(#gU3)" stroke="var(--svg-stroke)" stroke-width="1.1"/><path d="M7 19c0-2.8 2.2-4.8 5-4.8s5 2 5 4.8" fill="url(#gU3)" stroke="var(--svg-stroke)" stroke-width="1.1"/><path d="M2.5 19c0-2.1 1.6-3.7 3.8-3.7M21.5 19c0-2.1-1.6-3.7-3.8-3.7" fill="none" stroke="var(--svg-stroke)" stroke-width="1.3" stroke-linecap="round"/></svg>`,
       "rocket": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gRkt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M14.5 3.5c3.5 0 6 2.5 6 6-2.5 4.2-6 7.5-10.2 9.2l-5-5C7 9.5 10.3 6 14.5 3.5z" fill="url(#gRkt)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="14.5" cy="9.5" r="2" fill="#fff"/><path d="M6.5 14.5L4 17l3 3 2.5-2.5" fill="url(#gRkt)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
       "id-card": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gID" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><rect x="3" y="5" width="18" height="14" rx="3" fill="url(#gID)" stroke="var(--svg-stroke)" stroke-width="1.2"/><circle cx="8.5" cy="11" r="2.2" fill="#fff"/><path d="M5.5 16c.5-1.8 2-2.6 3-2.6s2.5.8 3 2.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M13.5 10h4.5m-4.5 3.5h3.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-      "gift": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gGift" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><rect x="3.5" y="9" width="17" height="11" rx="2.5" fill="url(#gGift)" stroke="var(--svg-stroke)" stroke-width="1.2"/><rect x="3" y="6.5" width="18" height="3.5" rx="1.2" fill="url(#gGift)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M12 6.5v13.5" stroke="#fff" stroke-width="1.8"/><path d="M12 6.5c-2-2.5-4.5-2-4.5-.2s2.5 1.2 4.5.2zm0 0c2-2.5 4.5-2 4.5-.2s-2.5 1.2-4.5.2z" fill="url(#gGift)" stroke="var(--svg-stroke)" stroke-width="1.1"/></svg>`
+      "gift": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gGift" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><rect x="3.5" y="9" width="17" height="11" rx="2.5" fill="url(#gGift)" stroke="var(--svg-stroke)" stroke-width="1.2"/><rect x="3" y="6.5" width="18" height="3.5" rx="1.2" fill="url(#gGift)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M12 6.5v13.5" stroke="#fff" stroke-width="1.8"/><path d="M12 6.5c-2-2.5-4.5-2-4.5-.2s2.5 1.2 4.5.2zm0 0c2-2.5 4.5-2 4.5-.2s-2.5 1.2-4.5.2z" fill="url(#gGift)" stroke="var(--svg-stroke)" stroke-width="1.1"/></svg>`,
+      "crown": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gCrn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M3 18h18l-1.5-9.5-4.5 3.5-3-6-3 6-4.5-3.5L3 18z" fill="url(#gCrn)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+      "shield": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gShd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M12 3l7.5 3v6c0 4.8-3.2 8.2-7.5 9.5C7.7 20.2 4.5 16.8 4.5 12V6L12 3z" fill="url(#gShd)" stroke="var(--svg-stroke)" stroke-width="1.2"/></svg>`,
+      "bolt": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gBlt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M13 2.5L5 13h6l-1 8.5 9-11h-6l0-8z" fill="url(#gBlt)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+      "chat": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gCht" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-4.5 4V5.5z" fill="url(#gCht)" stroke="var(--svg-stroke)" stroke-width="1.2"/></svg>`,
+      "gamepad": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gGmp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><rect x="2.5" y="7" width="19" height="10" rx="5" fill="url(#gGmp)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M7.5 10v4m-2-2h4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.1" fill="#fff"/><circle cx="17.5" cy="13" r="1.1" fill="#fff"/></svg>`,
+      "diamond": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gDia" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M6 4h12l3.5 5.5L12 20.5 2.5 9.5 6 4z" fill="url(#gDia)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+      "heart": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gHrt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M12 20.5s-7.5-4.7-9-9.5C2 7.5 4.8 4.5 8 4.5c1.8 0 3.3.9 4 2.2.7-1.3 2.2-2.2 4-2.2 3.2 0 6 3 5 6.5-1.5 4.8-9 9.5-9 9.5z" fill="url(#gHrt)" stroke="var(--svg-stroke)" stroke-width="1.2"/></svg>`,
+      "flag": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gFlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M5 20V4m0 0h11l-2 4 2 4H5" fill="url(#gFlg)" stroke="var(--svg-stroke)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      "book": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gBok" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5z" fill="url(#gBok)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M8 7.5h7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+      "clock": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gClk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#gClk)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M12 7v5l3.5 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+      "lock": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gLck" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><rect x="4.5" y="10" width="15" height="10.5" rx="2.5" fill="url(#gLck)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6"/></svg>`,
+      "sparkles": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gSpk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" fill="url(#gSpk)" stroke="var(--svg-stroke)" stroke-width="1.1"/></svg>`
     };
+
+    const LARGE_EMOJI_COLLECTION = [
+      "❄️", "🌟", "👑", "🏆", "🎖️", "🥇", "🥈", "🥉", "🔥", "⚡",
+      "💎", "🛡️", "⚔️", "🏹", "🎯", "🚀", "🎮", "🕹️", "🎲", "🧩",
+      "🎁", "🎉", "🎊", "✨", "💫", "🌙", "☀️", "🌈", "🌊", "🏔️",
+      "📢", "📣", "🔔", "📌", "📍", "📝", "📋", "📊", "📈", "📉",
+      "📁", "📂", "🗂️", "🗓️", "⏰", "⏳", "🔒", "🔑", "⚙️", "🛠️",
+      "💬", "🗨️", "👥", "🫂", "🤝", "👏", "💪", "❤️", "💙", "💛",
+      "✅", "❌", "⚠️", "ℹ️", "🔍", "💡", "🧠", "👑", "🦅", "🐺"
+    ];
 
     function renderIcon(iconKeyOrEmoji) {
       if (PRO_ICONS[iconKeyOrEmoji]) return PRO_ICONS[iconKeyOrEmoji];
       return `<span>${escapeHtml(iconKeyOrEmoji || "✨")}</span>`;
     }
 
-    // ================= DEFAULT EMPTY STATE =================
+    // Additional rich 3D Pro SVG icons
+    Object.assign(PRO_ICONS, {
+      "medal": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gMed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M8 3h8l-2 6h-4L8 3z" fill="url(#gMed)" stroke="var(--svg-stroke)" stroke-width="1.1"/><circle cx="12" cy="14.5" r="5.5" fill="url(#gMed)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M12 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff"/></svg>`,
+      "flame": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gFlm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M12.5 2.5c.5 3.5-2.5 5.2-2.5 8 0 1.4 1 2.5 2.3 2.5 1.6 0 2.7-1.6 2.2-3.5 2.5 1.8 4 4.5 4 7.2A6.5 6.5 0 0 1 5.5 16c0-4.2 3.2-7.5 7-13.5z" fill="url(#gFlm)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+      "snowflake": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gSnw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#gSnw)" stroke="var(--svg-stroke)" stroke-width="1.1"/><path d="M12 5v14M5 12h14M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      "target": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gTgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#gTgt)" stroke="var(--svg-stroke)" stroke-width="1.2"/><circle cx="12" cy="12" r="5" fill="#fff" fill-opacity="0.75"/><circle cx="12" cy="12" r="2.2" fill="url(#gTgt)"/></svg>`,
+      "megaphone": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gMeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M4 10v4h3l8 4V6l-8 4H4z" fill="url(#gMeg)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      "music": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gMus" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.8" fill="url(#gMus)" stroke="var(--svg-stroke)" stroke-width="1.2"/><circle cx="17" cy="15.5" r="2.8" fill="url(#gMus)" stroke="var(--svg-stroke)" stroke-width="1.2"/></svg>`,
+      "compass": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gCmp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#gCmp)" stroke="var(--svg-stroke)" stroke-width="1.2"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#fff"/></svg>`,
+      "key": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gKey" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="8" cy="12" r="4.5" fill="url(#gKey)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M12.5 12H21v3h-2.5v-1.5H16V15h-3.5" fill="url(#gKey)" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+      "sword": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gSwd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M18.5 3.5l2 2-9.5 9.5-2-2 9.5-9.5z" fill="url(#gSwd)" stroke="var(--svg-stroke)" stroke-width="1.2"/><path d="M7 13l4 4m-5.5 2.5l2-2" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      "globe": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gGlb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#gGlb)" stroke="var(--svg-stroke)" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M3.5 12h17" stroke="#fff" stroke-width="1.3"/></svg>`
+    });
+
+    function renderIconPickerHTML(selectedValue, targetInputId) {
+      const proKeys = Object.keys(PRO_ICONS);
+      return `
+        <div class="emoji-picker-box" data-picker-target="${escapeHtml(targetInputId)}">
+          ${proKeys.map((k) => `
+            <button type="button" class="emoji-pick-btn ${selectedValue === k ? "selected" : ""}" data-pick-val="${escapeHtml(k)}" title="${escapeHtml(k)}">
+              ${PRO_ICONS[k]}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // ================= DEFAULT STATE =================
     function createDefaultState() {
       return {
+        updatesMessage: {
+          text: "",
+          active: false
+        },
         settings: {
           brandTitle: "Winter",
           brandSubtitle: "clans Login",
+          loginUserPlaceholder: "Username",
+          loginPassPlaceholder: "Password",
+          loginBtnText: "Login",
           homePageName: "الصفحة الرئيسية",
+          itexPageName: "iTeX",
+          logoutText: "تسجيل الخروج",
+          whoAmITitle: "Who Am I",
+          whoAmILabelName: "الاسم",
+          whoAmILabelRating: "التقييم",
+          whoAmILabelInteraction: "التفاعل",
+          rewardsTitle: "المكافآت",
+          searchPlaceholder: "Search...",
           navHome: "Home",
           navList: "List",
           navTop: "Top",
@@ -1242,7 +1457,8 @@
             description: "مؤسس ومدير نظام Winter Clans",
             rating: "10 / 10",
             interaction: "100%",
-            reward: "المشرف العام 👑"
+            reward: "المشرف العام 👑",
+            customColors: null
           }
         },
         cards: [
@@ -1270,6 +1486,81 @@
     let editingUsername = null;
     let editingCardId = null;
     let editingPageId = null;
+    let selectedPageForCards = "";
+    let editingSubCardId = null;
+    let updatesCollapsed = false;
+
+    // ================= COLOR UTILITIES =================
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function mixHex(hex1, hex2, weight = 0.5) {
+      const c1 = hexToRgb(hex1);
+      const c2 = hexToRgb(hex2);
+      const r = Math.round(c1.r * (1 - weight) + c2.r * weight);
+      const g = Math.round(c1.g * (1 - weight) + c2.g * weight);
+      const b = Math.round(c1.b * (1 - weight) + c2.b * weight);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function hexToHueDeg(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+      let h = 0;
+      if (max !== min) {
+        const d = max - min;
+        if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h /= 6;
+      }
+      return Math.round(h * 360);
+    }
+
+    function applyCustomColors(c1, c2) {
+      const target = document.body;
+      const rgb1 = hexToRgb(c1);
+      const rgb2 = hexToRgb(c2);
+      target.style.setProperty("--bg-grad-1", mixHex(c1, "#ffffff", 0.80));
+      target.style.setProperty("--bg-grad-2", mixHex(c2, "#ffffff", 0.65));
+      target.style.setProperty("--bg-grad-3", mixHex(c1, "#ffffff", 0.72));
+      target.style.setProperty("--surface", `linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.18) 100%)`);
+      target.style.setProperty("--sidebar-bg", `linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.16) 100%)`);
+      target.style.setProperty("--accent-1", c1);
+      target.style.setProperty("--accent-2", c2);
+      target.style.setProperty("--accent-dark", mixHex(c2, "#000000", 0.4));
+      target.style.setProperty("--accent-pill", `linear-gradient(180deg, ${mixHex(c1, "#ffffff", 0.58)}, ${mixHex(c2, "#ffffff", 0.42)})`);
+      target.style.setProperty("--surface-soft", `rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.18)`);
+      target.style.setProperty("--border-outer", `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.48)`);
+      target.style.setProperty("--border-strong", `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.78)`);
+      target.style.setProperty("--shadow-card", `0 10px 26px rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.22), 0 0 0 1px rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.95)`);
+      target.style.setProperty("--shadow-soft", `0 4px 12px rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.16), 0 0 0 1px rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.92)`);
+      target.style.setProperty("--badge-bg", `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.20)`);
+      target.style.setProperty("--badge-text", mixHex(c2, "#000000", 0.38));
+      target.style.setProperty("--svg-c1", mixHex(c1, "#ffffff", 0.42));
+      target.style.setProperty("--svg-c2", c1);
+      target.style.setProperty("--svg-c3", c2);
+      target.style.setProperty("--svg-stroke", mixHex(c2, "#000000", 0.28));
+      const baseHue = getUserObj()?.type === "golden" ? 42 : 204;
+      const targetHue = hexToHueDeg(c1);
+      const diff = targetHue - baseHue;
+      target.style.setProperty("--logo-filter", `hue-rotate(${diff}deg) saturate(1.25)`);
+    }
+
+    function clearCustomColors() {
+      const props = [
+        "--bg-grad-1", "--bg-grad-2", "--bg-grad-3", "--surface", "--sidebar-bg",
+        "--accent-1", "--accent-2", "--accent-dark", "--accent-pill", "--surface-soft",
+        "--border-outer", "--border-strong", "--shadow-card", "--shadow-soft",
+        "--badge-bg", "--badge-text", "--svg-c1", "--svg-c2",
+        "--svg-c3", "--svg-stroke", "--logo-filter"
+      ];
+      props.forEach((p) => document.body.style.removeProperty(p));
+    }
 
     // ================= STORAGE & FIREBASE =================
     function loadLocalState() {
@@ -1288,10 +1579,11 @@
     function normalizeState(raw) {
       const def = createDefaultState();
       const merged = {
+        updatesMessage: { ...def.updatesMessage, ...(raw.updatesMessage || {}) },
         settings: { ...def.settings, ...(raw.settings || {}) },
         users: { ...def.users, ...(raw.users || {}) },
         cards: Array.isArray(raw.cards) ? raw.cards : def.cards,
-        pages: Array.isArray(raw.pages) ? raw.pages : def.pages
+        pages: Array.isArray(raw.pages) ? raw.pages.map((p) => ({ ...p, cards: Array.isArray(p.cards) ? p.cards : [] })) : def.pages
       };
       if (!Array.isArray(merged.settings.listFilters) || merged.settings.listFilters.length === 0) {
         merged.settings.listFilters = def.settings.listFilters;
@@ -1383,12 +1675,57 @@
       document.body.classList.toggle("theme-golden", isGold);
       document.getElementById("sidebarLogoImg").src = isGold ? LOGOS.golden : LOGOS.winter;
       document.getElementById("accountTierBadge").textContent = isGold ? "Golden Winter" : "Winter";
+      if (user && user.customColors && user.customColors.c1 && user.customColors.c2) {
+        applyCustomColors(user.customColors.c1, user.customColors.c2);
+      } else {
+        clearCustomColors();
+      }
     }
 
     function renderLoginBranding() {
+      const s = appState.settings;
       document.getElementById("loginLogoImg").src = LOGOS.winter;
-      document.getElementById("loginBrandTitle").textContent = appState.settings.brandTitle || "Winter";
-      document.getElementById("loginBrandSubtitle").textContent = appState.settings.brandSubtitle || "clans Login";
+      document.getElementById("loginBrandTitle").textContent = s.brandTitle || "Winter";
+      document.getElementById("loginBrandSubtitle").textContent = s.brandSubtitle || "clans Login";
+      document.getElementById("loginUsername").placeholder = s.loginUserPlaceholder || "Username";
+      document.getElementById("loginPassword").placeholder = s.loginPassPlaceholder || "Password";
+      document.getElementById("loginSubmitBtn").textContent = s.loginBtnText || "Login";
+    }
+
+    // ================= RENDER UPDATES BANNER =================
+    function renderUpdatesBanner() {
+      const wrap = document.getElementById("updatesBarWrap");
+      const msg = appState.updatesMessage;
+      if (!msg || !msg.active || !msg.text) {
+        wrap.classList.add("hidden");
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.classList.remove("hidden");
+      if (updatesCollapsed) {
+        wrap.innerHTML = `
+          <div class="updates-pill collapsed">
+            <span class="updates-badge-dot"></span>
+            <span style="font-size:12px;">التحديثات</span>
+            <button id="toggleUpdatesBtn" class="updates-toggle-btn" type="button" title="إظهار">+</button>
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="updates-pill">
+            <span class="updates-badge-dot"></span>
+            <span class="updates-text">${escapeHtml(msg.text)}</span>
+            <button id="toggleUpdatesBtn" class="updates-toggle-btn" type="button" title="إخفاء">-</button>
+          </div>
+        `;
+      }
+      const btn = document.getElementById("toggleUpdatesBtn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          updatesCollapsed = !updatesCollapsed;
+          renderUpdatesBanner();
+        });
+      }
     }
 
     // ================= RENDER SIDEBAR & TOPBAR =================
@@ -1396,17 +1733,19 @@
       const nav = document.getElementById("sidebarNav");
       const user = getUserObj();
       if (!user) return;
+      const s = appState.settings;
 
       document.getElementById("currentUserName").textContent = user.username;
       document.getElementById("currentUserRole").textContent = isAdmin()
         ? "المسؤول"
         : (user.type === "golden" ? "Golden Winter" : "Winter");
+      document.getElementById("logoutBtn").textContent = s.logoutText || "تسجيل الخروج";
 
       let html = `
         <button class="sidebar-btn ${activeView === "home" ? "active" : ""}" data-nav="home" type="button">
           <span class="sidebar-btn-inner">
             <span class="pro-icon-inline">${renderIcon("home")}</span>
-            <span class="sidebar-btn-label">${escapeHtml(appState.settings.homePageName || "الصفحة الرئيسية")}</span>
+            <span class="sidebar-btn-label">${escapeHtml(s.homePageName || "الصفحة الرئيسية")}</span>
           </span>
         </button>
       `;
@@ -1416,7 +1755,7 @@
           <button class="sidebar-btn ${activeView === "itex" ? "active" : ""}" data-nav="itex" type="button">
             <span class="sidebar-btn-inner">
               <span>👑</span>
-              <span class="sidebar-btn-label">iTeX</span>
+              <span class="sidebar-btn-label">${escapeHtml(s.itexPageName || "iTeX")}</span>
             </span>
           </button>
         `;
@@ -1438,15 +1777,17 @@
     }
 
     function renderTopbar() {
+      const s = appState.settings;
       document.getElementById("topIconHome").innerHTML = renderIcon("home");
       document.getElementById("topIconList").innerHTML = renderIcon("list");
       document.getElementById("topIconTop").innerHTML = renderIcon("trophy");
       document.getElementById("topIconSettings").innerHTML = renderIcon("settings");
 
-      document.getElementById("navLabelHome").textContent = appState.settings.navHome || "Home";
-      document.getElementById("navLabelList").textContent = appState.settings.navList || "List";
-      document.getElementById("navLabelTop").textContent = appState.settings.navTop || "Top";
-      document.getElementById("navLabelSettings").textContent = appState.settings.navSettings || "Settings";
+      document.getElementById("searchInput").placeholder = s.searchPlaceholder || "Search...";
+      document.getElementById("navLabelHome").textContent = s.navHome || "Home";
+      document.getElementById("navLabelList").textContent = s.navList || "List";
+      document.getElementById("navLabelTop").textContent = s.navTop || "Top";
+      document.getElementById("navLabelSettings").textContent = s.navSettings || "Settings";
 
       document.querySelectorAll(".top-nav-btn").forEach((btn) => {
         const t = btn.getAttribute("data-top");
@@ -1459,7 +1800,7 @@
       });
 
       const dd = document.getElementById("listDropdownMenu");
-      dd.innerHTML = appState.settings.listFilters.map((f) => `
+      dd.innerHTML = s.listFilters.map((f) => `
         <button class="dropdown-row ${activeListFilter === f.id ? "active" : ""}" data-filter="${escapeHtml(f.id)}" type="button">
           <span class="dropdown-pill-badge">${escapeHtml(f.badge || "")}</span>
           <span class="pro-icon-inline">${renderIcon(f.icon || "star")}</span>
@@ -1469,8 +1810,28 @@
     }
 
     // ================= RENDER MAIN VIEWS =================
+    function renderCardsGrid(cardsArr) {
+      return cardsArr.map((card) => {
+        const isEmpty = !card.title && !card.content;
+        return `
+          <article class="bento-card ${escapeHtml(card.span || "span-3")}">
+            <div class="card-head ${card.iconRight ? "icon-right" : ""}">
+              <div class="card-icon-badge">${renderIcon(card.emoji || "star")}</div>
+              <div class="card-title">${escapeHtml(card.title || "")}</div>
+              ${card.title && card.category ? `<span class="card-tag">${escapeHtml(card.category)}</span>` : ""}
+            </div>
+            ${card.content
+              ? `<div class="card-body">${escapeHtml(card.content)}</div>`
+              : (isEmpty ? `<div class="card-empty-hint">خانة فارغة — يعبيها iTeX</div>` : "")
+            }
+          </article>
+        `;
+      }).join("");
+    }
+
     function renderHomeView() {
       const user = getUserObj();
+      const s = appState.settings;
       const q = searchQuery.trim().toLowerCase();
 
       const visibleCards = appState.cards.filter((c) => {
@@ -1488,44 +1849,27 @@
       });
 
       let html = `<div class="bento-grid">`;
-
-      // Customizable Dashboard Cards matching the exact screenshot order
-      visibleCards.forEach((card) => {
-        const isEmpty = !card.title && !card.content;
-        html += `
-          <article class="bento-card ${escapeHtml(card.span || "span-3")}">
-            <div class="card-head ${card.iconRight ? "icon-right" : ""}">
-              <div class="card-icon-badge">${renderIcon(card.emoji || "star")}</div>
-              <div class="card-title">${escapeHtml(card.title || "")}</div>
-              ${card.title && card.category ? `<span class="card-tag">${escapeHtml(card.category)}</span>` : ""}
-            </div>
-            ${card.content
-              ? `<div class="card-body">${escapeHtml(card.content)}</div>`
-              : (isEmpty ? `<div class="card-empty-hint">خانة فارغة — يعبيها iTeX</div>` : "")
-            }
-          </article>
-        `;
-      });
+      html += renderCardsGrid(visibleCards);
 
       // Who Am I Card
       html += `
         <article class="bento-card span-6">
           <div class="card-head">
             <div class="card-icon-badge">${renderIcon("id-card")}</div>
-            <div class="card-title">Who Am I</div>
+            <div class="card-title">${escapeHtml(s.whoAmITitle || "Who Am I")}</div>
             <span class="card-tag">${user.type === "golden" ? "Golden Winter" : "Winter"}</span>
           </div>
           <div class="whoami-grid">
             <div class="whoami-stat">
-              <div class="whoami-label">الاسم</div>
+              <div class="whoami-label">${escapeHtml(s.whoAmILabelName || "الاسم")}</div>
               <div class="whoami-value">${escapeHtml(user.username)}</div>
             </div>
             <div class="whoami-stat">
-              <div class="whoami-label">التقييم</div>
+              <div class="whoami-label">${escapeHtml(s.whoAmILabelRating || "التقييم")}</div>
               <div class="whoami-value">${escapeHtml(user.rating || "—")}</div>
             </div>
             <div class="whoami-stat">
-              <div class="whoami-label">التفاعل</div>
+              <div class="whoami-label">${escapeHtml(s.whoAmILabelInteraction || "التفاعل")}</div>
               <div class="whoami-value">${escapeHtml(user.interaction || "—")}</div>
             </div>
           </div>
@@ -1538,7 +1882,7 @@
         <article class="bento-card span-6">
           <div class="card-head">
             <div class="card-icon-badge">${renderIcon("gift")}</div>
-            <div class="card-title">المكافآت</div>
+            <div class="card-title">${escapeHtml(s.rewardsTitle || "المكافآت")}</div>
             <span class="card-tag">${membersList.length} أعضاء</span>
           </div>
           <div class="rewards-list">
@@ -1590,23 +1934,65 @@
 
     function renderSettingsView() {
       const user = getUserObj();
+      const c1 = (user.customColors && user.customColors.c1) || (user.type === "golden" ? "#e6c87e" : "#93cae9");
+      const c2 = (user.customColors && user.customColors.c2) || (user.type === "golden" ? "#c2963e" : "#66aad8");
+
+      const presets = [
+        { name: "ثلجي افتراضي", c1: "#93cae9", c2: "#66aad8" },
+        { name: "ذهبي فاخر", c1: "#e6c87e", c2: "#c2963e" },
+        { name: "بنفسجي ملكي", c1: "#c4a7f5", c2: "#8358d9" },
+        { name: "زمردي", c1: "#8ee3c0", c2: "#2ca375" },
+        { name: "ياقوتي", c1: "#f59ca9", c2: "#d64d67" }
+      ];
+
       return `
         <div class="panel-card">
           <div class="panel-header">
-            <h2 class="panel-title"><span class="pro-icon-inline">${renderIcon("settings")}</span> إعدادات الحساب (${escapeHtml(appState.settings.navSettings || "Settings")})</h2>
+            <h2 class="panel-title"><span class="pro-icon-inline">${renderIcon("settings")}</span> إعدادات الحساب والألوان (${escapeHtml(appState.settings.navSettings || "Settings")})</h2>
           </div>
+
           <div class="whoami-grid">
             <div class="whoami-stat">
               <div class="whoami-label">اسم الحساب</div>
               <div class="whoami-value">${escapeHtml(user.username)}</div>
             </div>
             <div class="whoami-stat">
-              <div class="whoami-label">نوع الحساب والثيم</div>
+              <div class="whoami-label">نوع الحساب</div>
               <div class="whoami-value">${user.type === "golden" ? "Golden Winter (ذهبي)" : "Winter (عادي)"}</div>
             </div>
             <div class="whoami-stat">
               <div class="whoami-label">المكافأة الحالية</div>
               <div class="whoami-value">${escapeHtml(user.reward || "—")}</div>
+            </div>
+          </div>
+
+          <div class="color-customizer-box">
+            <h3 style="font-size:16px; font-weight:800;">🎨 قائمة الألوان (تغيير لون الشعار والموقع والأيقونات)</h3>
+            <p style="font-size:13px; color:var(--text-muted);">اختر لونين وسيتم تطبيقهما فوراً على الشعار والموقع والأيقونات والخلفيات:</p>
+
+            <div class="color-pickers-row">
+              <label class="color-input-card">
+                <input id="userColor1" type="color" value="${escapeHtml(c1)}" />
+                <span style="font-weight:700; font-size:13px;">اللون الأساسي</span>
+              </label>
+              <label class="color-input-card">
+                <input id="userColor2" type="color" value="${escapeHtml(c2)}" />
+                <span style="font-weight:700; font-size:13px;">اللون الثانوي</span>
+              </label>
+              <button id="saveUserColorsBtn" class="btn-primary" type="button">تطبيق وحفظ اللونين</button>
+              <button id="resetUserColorsBtn" class="btn-secondary" type="button">استعادة اللون الافتراضي</button>
+            </div>
+
+            <div class="preset-swatches">
+              ${presets.map((p) => `
+                <button type="button" class="preset-btn" data-preset-c1="${p.c1}" data-preset-c2="${p.c2}">
+                  <span class="swatch-dots">
+                    <span class="swatch-dot" style="background:${p.c1};"></span>
+                    <span class="swatch-dot" style="background:${p.c2};"></span>
+                  </span>
+                  <span>${p.name}</span>
+                </button>
+              `).join("")}
             </div>
           </div>
         </div>
@@ -1616,37 +2002,23 @@
     function renderCustomPageView(pageId) {
       const page = appState.pages.find((p) => p.id === pageId);
       if (!page) return renderHomeView();
+      const pageCards = Array.isArray(page.cards) ? page.cards : [];
       return `
-        <div class="panel-card">
-          <div class="panel-header">
+        <div class="panel-card" style="margin-bottom:18px;">
+          <div class="panel-header" style="margin-bottom:10px;">
             <h2 class="panel-title"><span class="pro-icon-inline">${renderIcon(page.emoji || "folder")}</span> ${escapeHtml(page.name)}</h2>
           </div>
           <div class="card-body" style="font-size:15px;">
-            ${page.content ? escapeHtml(page.content) : '<span class="card-empty-hint">محتوى الصفحة فارغ حالياً — يمكن لـ iTeX تعديله من لوحته.</span>'}
+            ${page.content ? escapeHtml(page.content) : '<span class="card-empty-hint">محتوى الصفحة فارغ حالياً — يمكن لـ iTeX تعديله أو إضافة مربعات لها من لوحته.</span>'}
           </div>
         </div>
+        ${pageCards.length ? `<div class="bento-grid">${renderCardsGrid(pageCards)}</div>` : ""}
       `;
     }
 
+    // ================= iTeX ADMIN PANEL =================
     function renderITeXAdminView() {
       if (!isAdmin()) return renderHomeView();
-
-      const iconOptions = [
-        ["chart-line", "رسم بياني خطي (احترافي)"],
-        ["bell", "جرس الإشعارات (احترافي)"],
-        ["bulb", "فكرة / مصباح (احترافي)"],
-        ["folder", "مجلد (احترافي)"],
-        ["chart-bar", "أعمدة بيانية (احترافي)"],
-        ["users-2", "عضوين (احترافي)"],
-        ["calendar", "تقويم (احترافي)"],
-        ["check-circle", "علامة صح (احترافي)"],
-        ["users-3", "مجموعة أعضاء (احترافي)"],
-        ["rocket", "صاروخ (احترافي)"],
-        ["trophy", "كأس (احترافي)"],
-        ["star", "نجمة (احترافي)"],
-        ["gift", "مكافأة / هدية (احترافي)"],
-        ["id-card", "بطاقة تعريف (احترافي)"]
-      ];
 
       let tabBody = "";
 
@@ -1701,12 +2073,8 @@
                   <div class="item-row">
                     <div class="item-row-info">
                       <strong>${u.type === "golden" ? "🌟" : "❄️"} ${escapeHtml(u.username)} ${u.isAdmin ? "(المسؤول)" : ""}</strong>
-                      <span style="font-size:12px; color:var(--text-muted);">
-                        النوع: ${u.type === "golden" ? "Golden Winter" : "Winter"} | الباسورد: ${escapeHtml(u.password)}
-                      </span>
-                      <span style="font-size:12px; color:var(--text-muted);">
-                        التقييم: ${escapeHtml(u.rating || "—")} | التفاعل: ${escapeHtml(u.interaction || "—")} | المكافأة: ${escapeHtml(u.reward || "—")}
-                      </span>
+                      <span style="font-size:12px; color:var(--text-muted);">النوع: ${u.type === "golden" ? "Golden Winter" : "Winter"} | الباسورد: ${escapeHtml(u.password)}</span>
+                      <span style="font-size:12px; color:var(--text-muted);">التقييم: ${escapeHtml(u.rating || "—")} | التفاعل: ${escapeHtml(u.interaction || "—")} | المكافأة: ${escapeHtml(u.reward || "—")}</span>
                     </div>
                     <div class="item-row-actions">
                       <button class="btn-secondary" data-edit-user="${escapeHtml(u.username)}" type="button">تعديل</button>
@@ -1721,29 +2089,22 @@
       } else if (activeAdminTab === "cards") {
         const editCard = editingCardId ? appState.cards.find((c) => c.id === editingCardId) : null;
         const currentIcon = editCard ? editCard.emoji : "star";
-        const isPro = !!PRO_ICONS[currentIcon];
         tabBody = `
           <div class="admin-grid">
             <form id="adminCardForm" class="form-box">
-              <h3>${editCard ? "تعديل الخانة" : "إضافة خانة جديدة"}</h3>
+              <h3>${editCard ? "تعديل مربع بالصفحة الرئيسية" : "إضافة مربع جديد بالصفحة الرئيسية"}</h3>
               <div class="field">
-                <label>أيقونة التصميم الاحترافية</label>
-                <select id="fCardProIcon">
-                  <option value="__custom__" ${!isPro ? "selected" : ""}>إيموجي مخصص بالأسفل</option>
-                  ${iconOptions.map(([val, lbl]) => `<option value="${val}" ${currentIcon === val ? "selected" : ""}>${lbl}</option>`).join("")}
-                </select>
+                <label>اختر أيقونة احترافية أو إيموجي</label>
+                <input id="fCardEmoji" type="text" value="${escapeHtml(currentIcon)}" placeholder="اختر من الأسفل أو اكتب إيموجي" />
+                ${renderIconPickerHTML(currentIcon, "fCardEmoji")}
               </div>
               <div class="field">
-                <label>أو اكتب إيموجي مخصص</label>
-                <input id="fCardEmoji" type="text" placeholder="🔥" value="${escapeHtml(!isPro ? currentIcon : "")}" />
+                <label>اسم المربع</label>
+                <input id="fCardTitle" type="text" placeholder="عنوان المربع..." value="${escapeHtml(editCard ? editCard.title : "")}" />
               </div>
               <div class="field">
-                <label>اسم الخانة</label>
-                <input id="fCardTitle" type="text" placeholder="عنوان الخانة..." value="${escapeHtml(editCard ? editCard.title : "")}" />
-              </div>
-              <div class="field">
-                <label>وصف / محتوى الخانة</label>
-                <textarea id="fCardContent" placeholder="اكتب المحتوى الذي يظهر داخل الخانة...">${escapeHtml(editCard ? editCard.content : "")}</textarea>
+                <label>وصف / محتوى المربع</label>
+                <textarea id="fCardContent" placeholder="اكتب المحتوى الذي يظهر داخل المربع...">${escapeHtml(editCard ? editCard.content : "")}</textarea>
               </div>
               <div class="field">
                 <label>التصنيف (لقائمة List)</label>
@@ -1755,30 +2116,30 @@
                 </select>
               </div>
               <div class="field">
-                <label>حجم الخانة في الشبكة</label>
+                <label>حجم المربع في الشبكة</label>
                 <select id="fCardSpan">
-                  <option value="span-2" ${editCard && editCard.span === "span-2" ? "selected" : ""}>صغيرة (2)</option>
-                  <option value="span-3" ${!editCard || editCard.span === "span-3" ? "selected" : ""}>متوسطة (3)</option>
-                  <option value="span-4" ${editCard && editCard.span === "span-4" ? "selected" : ""}>واسعة (4)</option>
+                  <option value="span-2" ${editCard && editCard.span === "span-2" ? "selected" : ""}>صغير (2)</option>
+                  <option value="span-3" ${!editCard || editCard.span === "span-3" ? "selected" : ""}>متوسط (3)</option>
+                  <option value="span-4" ${editCard && editCard.span === "span-4" ? "selected" : ""}>واسع (4)</option>
                   <option value="span-6" ${editCard && editCard.span === "span-6" ? "selected" : ""}>نصف العرض (6)</option>
                   <option value="span-12" ${editCard && editCard.span === "span-12" ? "selected" : ""}>عرض كامل (12)</option>
                 </select>
               </div>
               <div style="display:flex; gap:8px;">
-                <button class="btn-primary" type="submit" style="flex:1;">${editCard ? "حفظ الخانة" : "إضافة الخانة"}</button>
+                <button class="btn-primary" type="submit" style="flex:1;">${editCard ? "حفظ المربع" : "إضافة المربع"}</button>
                 ${editCard ? `<button id="cancelEditCardBtn" class="btn-secondary" type="button">إلغاء</button>` : ""}
               </div>
             </form>
 
             <div class="form-box">
-              <h3>خانات الصفحة الرئيسية (${appState.cards.length})</h3>
+              <h3>مربعات الصفحة الرئيسية (${appState.cards.length})</h3>
               <div class="item-list">
                 ${appState.cards.map((c, idx) => `
                   <div class="item-row">
                     <div class="item-row-info">
                       <strong style="display:flex; align-items:center; gap:6px;">
                         <span class="pro-icon-inline">${renderIcon(c.emoji || "star")}</span>
-                        <span>${escapeHtml(c.title || `خانة #${idx + 1} (فارغة)`)}</span>
+                        <span>${escapeHtml(c.title || `مربع #${idx + 1} (فارغ)`)}</span>
                       </strong>
                       <span style="font-size:12px; color:var(--text-muted);">${escapeHtml((c.content || "بدون محتوى").slice(0, 65))}</span>
                     </div>
@@ -1794,20 +2155,27 @@
         `;
       } else if (activeAdminTab === "pages") {
         const editPage = editingPageId ? appState.pages.find((p) => p.id === editingPageId) : null;
+        const pageIcon = editPage ? editPage.emoji : "folder";
+        if (!selectedPageForCards && appState.pages.length) selectedPageForCards = appState.pages[0].id;
+        const targetPage = appState.pages.find((p) => p.id === selectedPageForCards) || null;
+        const subCardEdit = targetPage && editingSubCardId ? (targetPage.cards || []).find((c) => c.id === editingSubCardId) : null;
+        const subIcon = subCardEdit ? subCardEdit.emoji : "star";
+
         tabBody = `
           <div class="admin-grid">
             <form id="adminPageForm" class="form-box">
               <h3>${editPage ? "تعديل الصفحة" : "إنشاء صفحة جديدة بالقائمة اليسرى"}</h3>
               <div class="field">
-                <label>إيموجي الصفحة</label>
-                <input id="fPageEmoji" type="text" value="${escapeHtml(editPage ? editPage.emoji : "📄")}" />
+                <label>أيقونة / إيموجي الصفحة</label>
+                <input id="fPageEmoji" type="text" value="${escapeHtml(pageIcon)}" />
+                ${renderIconPickerHTML(pageIcon, "fPageEmoji")}
               </div>
               <div class="field">
                 <label>اسم الصفحة</label>
                 <input id="fPageName" type="text" placeholder="مثال: القوانين / الفعاليات" value="${escapeHtml(editPage ? editPage.name : "")}" required />
               </div>
               <div class="field">
-                <label>محتوى الصفحة</label>
+                <label>النص الرئيسي للصفحة</label>
                 <textarea id="fPageContent" placeholder="اكتب محتوى الصفحة...">${escapeHtml(editPage ? editPage.content : "")}</textarea>
               </div>
               <div style="display:flex; gap:8px;">
@@ -1822,8 +2190,11 @@
                 ${appState.pages.length ? appState.pages.map((p) => `
                   <div class="item-row">
                     <div class="item-row-info">
-                      <strong>${escapeHtml(p.emoji || "📄")} ${escapeHtml(p.name)}</strong>
-                      <span style="font-size:12px; color:var(--text-muted);">${escapeHtml((p.content || "فارغة").slice(0, 60))}</span>
+                      <strong style="display:flex; align-items:center; gap:6px;">
+                        <span class="pro-icon-inline">${renderIcon(p.emoji || "folder")}</span>
+                        <span>${escapeHtml(p.name)}</span>
+                      </strong>
+                      <span style="font-size:12px; color:var(--text-muted);">عدد المربعات: ${(p.cards || []).length}</span>
                     </div>
                     <div class="item-row-actions">
                       <button class="btn-secondary" data-edit-page="${escapeHtml(p.id)}" type="button">تعديل</button>
@@ -1834,43 +2205,113 @@
               </div>
             </div>
           </div>
+
+          ${appState.pages.length ? `
+            <div class="form-box" style="margin-top:16px;">
+              <h3>🧩 إضافة وتعديل مربعات الصفحات الأخرى</h3>
+              <div class="field" style="max-width:320px;">
+                <label>اختر الصفحة</label>
+                <select id="selectPageForCards">
+                  ${appState.pages.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === selectedPageForCards ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="admin-grid">
+                <form id="adminSubCardForm" class="form-box">
+                  <h3>${subCardEdit ? "تعديل مربع داخل الصفحة" : "إضافة مربع جديد داخل الصفحة"}</h3>
+                  <div class="field">
+                    <label>أيقونة / إيموجي المربع</label>
+                    <input id="fSubCardEmoji" type="text" value="${escapeHtml(subIcon)}" />
+                    ${renderIconPickerHTML(subIcon, "fSubCardEmoji")}
+                  </div>
+                  <div class="field">
+                    <label>عنوان المربع</label>
+                    <input id="fSubCardTitle" type="text" value="${escapeHtml(subCardEdit ? subCardEdit.title : "")}" required />
+                  </div>
+                  <div class="field">
+                    <label>محتوى المربع</label>
+                    <textarea id="fSubCardContent">${escapeHtml(subCardEdit ? subCardEdit.content : "")}</textarea>
+                  </div>
+                  <div class="field">
+                    <label>حجم المربع</label>
+                    <select id="fSubCardSpan">
+                      <option value="span-3" ${!subCardEdit || subCardEdit.span === "span-3" ? "selected" : ""}>متوسط (3)</option>
+                      <option value="span-4" ${subCardEdit && subCardEdit.span === "span-4" ? "selected" : ""}>واسع (4)</option>
+                      <option value="span-6" ${subCardEdit && subCardEdit.span === "span-6" ? "selected" : ""}>نصف العرض (6)</option>
+                      <option value="span-12" ${subCardEdit && subCardEdit.span === "span-12" ? "selected" : ""}>عرض كامل (12)</option>
+                    </select>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn-primary" type="submit" style="flex:1;">${subCardEdit ? "حفظ التعديل" : "إضافة مربع للصفحة"}</button>
+                    ${subCardEdit ? `<button id="cancelSubCardBtn" class="btn-secondary" type="button">إلغاء</button>` : ""}
+                  </div>
+                </form>
+
+                <div class="form-box">
+                  <h3>مربعات صفحة (${escapeHtml(targetPage ? targetPage.name : "")})</h3>
+                  <div class="item-list">
+                    ${targetPage && (targetPage.cards || []).length ? targetPage.cards.map((sc) => `
+                      <div class="item-row">
+                        <div class="item-row-info">
+                          <strong style="display:flex; align-items:center; gap:6px;">
+                            <span class="pro-icon-inline">${renderIcon(sc.emoji || "star")}</span>
+                            <span>${escapeHtml(sc.title)}</span>
+                          </strong>
+                          <span style="font-size:12px; color:var(--text-muted);">${escapeHtml((sc.content || "").slice(0, 60))}</span>
+                        </div>
+                        <div class="item-row-actions">
+                          <button class="btn-secondary" data-edit-subcard="${escapeHtml(sc.id)}" type="button">تعديل</button>
+                          <button class="btn-danger" data-del-subcard="${escapeHtml(sc.id)}" type="button">حذف</button>
+                        </div>
+                      </div>
+                    `).join("") : `<div class="card-empty-hint">لا توجد مربعات في هذه الصفحة بعد</div>`}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        `;
+      } else if (activeAdminTab === "updates") {
+        const msg = appState.updatesMessage || { text: "", active: false };
+        tabBody = `
+          <form id="adminUpdatesForm" class="form-box" style="max-width:640px;">
+            <h3>📢 إرسال وإدارة رسالة التحديثات العلوية</h3>
+            <p style="font-size:13px; color:var(--text-muted);">تظهر هذه الرسالة في أعلى الموقع لجميع الأعضاء مع زر (-) لإخفائها و(+) لإظهارها.</p>
+            <div class="field">
+              <label>نص رسالة التحديثات</label>
+              <textarea id="fUpdatesText" placeholder="مثال: تم تحديث المكافآت وإضافة فعاليات جديدة لهذا الأسبوع!">${escapeHtml(msg.text || "")}</textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-primary" type="submit">إرسال رسالة التحديثات</button>
+              <button id="removeUpdatesBtn" class="btn-danger" type="button">إزالة الرسالة</button>
+            </div>
+          </form>
         `;
       } else if (activeAdminTab === "site") {
         const s = appState.settings;
         tabBody = `
-          <form id="adminSiteForm" class="form-box" style="max-width:640px;">
-            <h3>تعديل مسميات الموقع والقوائم</h3>
+          <form id="adminSiteForm" class="form-box">
+            <h3>✏️ تغيير كل النصوص والعناوين في الموقع</h3>
             <div class="admin-grid">
-              <div class="field">
-                <label>اسم الموقع (صفحة الدخول)</label>
-                <input id="fBrandTitle" type="text" value="${escapeHtml(s.brandTitle)}" required />
-              </div>
-              <div class="field">
-                <label>الوصف الفرعي (صفحة الدخول)</label>
-                <input id="fBrandSubtitle" type="text" value="${escapeHtml(s.brandSubtitle)}" required />
-              </div>
-              <div class="field">
-                <label>اسم الصفحة الرئيسية (القائمة اليسرى)</label>
-                <input id="fHomePageName" type="text" value="${escapeHtml(s.homePageName)}" required />
-              </div>
-              <div class="field">
-                <label>زر Home العلوي</label>
-                <input id="fNavHome" type="text" value="${escapeHtml(s.navHome)}" required />
-              </div>
-              <div class="field">
-                <label>زر List العلوي</label>
-                <input id="fNavList" type="text" value="${escapeHtml(s.navList)}" required />
-              </div>
-              <div class="field">
-                <label>زر Top العلوي</label>
-                <input id="fNavTop" type="text" value="${escapeHtml(s.navTop)}" required />
-              </div>
-              <div class="field">
-                <label>زر Settings العلوي</label>
-                <input id="fNavSettings" type="text" value="${escapeHtml(s.navSettings)}" required />
-              </div>
+              <div class="field"><label>عنوان صفحة الدخول</label><input id="fBrandTitle" type="text" value="${escapeHtml(s.brandTitle)}" required /></div>
+              <div class="field"><label>الوصف الفرعي للدخول</label><input id="fBrandSubtitle" type="text" value="${escapeHtml(s.brandSubtitle)}" required /></div>
+              <div class="field"><label>حقل اسم المستخدم (Login)</label><input id="fLoginUserPh" type="text" value="${escapeHtml(s.loginUserPlaceholder)}" required /></div>
+              <div class="field"><label>حقل كلمة المرور (Login)</label><input id="fLoginPassPh" type="text" value="${escapeHtml(s.loginPassPlaceholder)}" required /></div>
+              <div class="field"><label>نص زر الدخول</label><input id="fLoginBtnTxt" type="text" value="${escapeHtml(s.loginBtnText)}" required /></div>
+              <div class="field"><label>اسم الصفحة الرئيسية (اليسار)</label><input id="fHomePageName" type="text" value="${escapeHtml(s.homePageName)}" required /></div>
+              <div class="field"><label>اسم لوحة iTeX (اليسار)</label><input id="fItexPageName" type="text" value="${escapeHtml(s.itexPageName)}" required /></div>
+              <div class="field"><label>نص زر تسجيل الخروج</label><input id="fLogoutText" type="text" value="${escapeHtml(s.logoutText)}" required /></div>
+              <div class="field"><label>نص مربع البحث</label><input id="fSearchPh" type="text" value="${escapeHtml(s.searchPlaceholder)}" required /></div>
+              <div class="field"><label>زر Home العلوي</label><input id="fNavHome" type="text" value="${escapeHtml(s.navHome)}" required /></div>
+              <div class="field"><label>زر List العلوي</label><input id="fNavList" type="text" value="${escapeHtml(s.navList)}" required /></div>
+              <div class="field"><label>زر Top العلوي</label><input id="fNavTop" type="text" value="${escapeHtml(s.navTop)}" required /></div>
+              <div class="field"><label>زر Settings العلوي</label><input id="fNavSettings" type="text" value="${escapeHtml(s.navSettings)}" required /></div>
+              <div class="field"><label>عنوان خانة Who Am I</label><input id="fWhoAmITitle" type="text" value="${escapeHtml(s.whoAmITitle)}" required /></div>
+              <div class="field"><label>تسمية (الاسم)</label><input id="fWhoName" type="text" value="${escapeHtml(s.whoAmILabelName)}" required /></div>
+              <div class="field"><label>تسمية (التقييم)</label><input id="fWhoRating" type="text" value="${escapeHtml(s.whoAmILabelRating)}" required /></div>
+              <div class="field"><label>تسمية (التفاعل)</label><input id="fWhoInter" type="text" value="${escapeHtml(s.whoAmILabelInteraction)}" required /></div>
+              <div class="field"><label>عنوان خانة المكافآت</label><input id="fRewardsTitle" type="text" value="${escapeHtml(s.rewardsTitle)}" required /></div>
             </div>
-            <button class="btn-primary" type="submit">حفظ إعدادات الموقع</button>
+            <button class="btn-primary" type="submit">حفظ جميع النصوص والعناوين</button>
           </form>
         `;
       }
@@ -1884,9 +2325,10 @@
 
           <div class="admin-tabs">
             <button class="admin-tab-btn ${activeAdminTab === "accounts" ? "active" : ""}" data-admin-tab="accounts" type="button">👥 الحسابات والمكافآت</button>
-            <button class="admin-tab-btn ${activeAdminTab === "cards" ? "active" : ""}" data-admin-tab="cards" type="button">🧩 الخانات والأيقونات</button>
-            <button class="admin-tab-btn ${activeAdminTab === "pages" ? "active" : ""}" data-admin-tab="pages" type="button">📄 الصفحات</button>
-            <button class="admin-tab-btn ${activeAdminTab === "site" ? "active" : ""}" data-admin-tab="site" type="button">⚙️ مسميات الموقع</button>
+            <button class="admin-tab-btn ${activeAdminTab === "cards" ? "active" : ""}" data-admin-tab="cards" type="button">🧩 مربعات الرئيسية</button>
+            <button class="admin-tab-btn ${activeAdminTab === "pages" ? "active" : ""}" data-admin-tab="pages" type="button">📄 الصفحات ومربعاتها</button>
+            <button class="admin-tab-btn ${activeAdminTab === "updates" ? "active" : ""}" data-admin-tab="updates" type="button">📢 رسالة التحديثات</button>
+            <button class="admin-tab-btn ${activeAdminTab === "site" ? "active" : ""}" data-admin-tab="site" type="button">✏️ كل نصوص الموقع</button>
           </div>
 
           ${tabBody}
@@ -1909,10 +2351,11 @@
       } else {
         container.innerHTML = renderHomeView();
       }
-      bindDynamicAdminEvents();
+      bindDynamicEvents();
     }
 
     function renderAll() {
+      renderUpdatesBanner();
       renderSidebar();
       renderTopbar();
       renderMainContent();
@@ -1963,6 +2406,7 @@
     document.getElementById("logoutBtn").addEventListener("click", () => {
       currentUser = null;
       closeMobileSidebar();
+      clearCustomColors();
       document.body.classList.remove("theme-golden");
       document.getElementById("appShell").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
@@ -2013,9 +2457,66 @@
       }
     });
 
-    function bindDynamicAdminEvents() {
+    function bindDynamicEvents() {
       const main = document.getElementById("mainContent");
 
+      // Emoji Picker click handler
+      main.querySelectorAll("[data-picker-target]").forEach((box) => {
+        const targetId = box.getAttribute("data-picker-target");
+        box.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-pick-val]");
+          if (!btn) return;
+          const val = btn.getAttribute("data-pick-val");
+          const input = document.getElementById(targetId);
+          if (input) input.value = val;
+          box.querySelectorAll(".emoji-pick-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+
+      // Settings Color Customizer Events (Live Preview + Save)
+      const c1Input = document.getElementById("userColor1");
+      const c2Input = document.getElementById("userColor2");
+      if (c1Input && c2Input) {
+        const livePreview = () => applyCustomColors(c1Input.value, c2Input.value);
+        c1Input.addEventListener("input", livePreview);
+        c2Input.addEventListener("input", livePreview);
+      }
+      const saveColorsBtn = document.getElementById("saveUserColorsBtn");
+      if (saveColorsBtn) {
+        saveColorsBtn.addEventListener("click", async () => {
+          const c1 = document.getElementById("userColor1").value;
+          const c2 = document.getElementById("userColor2").value;
+          appState.users[currentUser].customColors = { c1, c2 };
+          applyUserTheme();
+          await persistState();
+          renderAll();
+          showToast("تم تطبيق اللونين وحفظهما");
+        });
+      }
+
+      const resetColorsBtn = document.getElementById("resetUserColorsBtn");
+      if (resetColorsBtn) {
+        resetColorsBtn.addEventListener("click", async () => {
+          appState.users[currentUser].customColors = null;
+          applyUserTheme();
+          await persistState();
+          renderAll();
+          showToast("تمت استعادة الألوان الافتراضية");
+        });
+      }
+
+      main.querySelectorAll("[data-preset-c1]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c1 = btn.getAttribute("data-preset-c1");
+          const c2 = btn.getAttribute("data-preset-c2");
+          document.getElementById("userColor1").value = c1;
+          document.getElementById("userColor2").value = c2;
+          applyCustomColors(c1, c2);
+        });
+      });
+
+      // Admin Tabs
       main.querySelectorAll("[data-admin-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeAdminTab = btn.getAttribute("data-admin-tab");
@@ -2023,6 +2524,7 @@
         });
       });
 
+      // User Form
       const userForm = document.getElementById("adminUserForm");
       if (userForm) {
         userForm.addEventListener("submit", async (e) => {
@@ -2077,17 +2579,15 @@
         });
       });
 
+      // Home Cards Form
       const cardForm = document.getElementById("adminCardForm");
       if (cardForm) {
         cardForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const proChoice = document.getElementById("fCardProIcon").value;
-          const customEmoji = document.getElementById("fCardEmoji").value.trim();
-          const finalIcon = proChoice !== "__custom__" ? proChoice : (customEmoji || "star");
           const existing = editingCardId ? appState.cards.find((c) => c.id === editingCardId) : null;
           const payload = {
             id: editingCardId || `c_${Date.now()}`,
-            emoji: finalIcon,
+            emoji: document.getElementById("fCardEmoji").value.trim() || "star",
             title: document.getElementById("fCardTitle").value.trim(),
             content: document.getElementById("fCardContent").value.trim(),
             category: document.getElementById("fCardCategory").value,
@@ -2103,7 +2603,7 @@
           editingCardId = null;
           await persistState();
           renderMainContent();
-          showToast("تم حفظ الخانة بنجاح");
+          showToast("تم حفظ المربع بنجاح");
         });
       }
 
@@ -2129,27 +2629,31 @@
           if (editingCardId === cid) editingCardId = null;
           await persistState();
           renderMainContent();
-          showToast("تم حذف الخانة");
+          showToast("تم حذف المربع");
         });
       });
 
+      // Pages Form
       const pageForm = document.getElementById("adminPageForm");
       if (pageForm) {
         pageForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const name = document.getElementById("fPageName").value.trim();
           if (!name) return;
+          const existing = editingPageId ? appState.pages.find((p) => p.id === editingPageId) : null;
           const payload = {
             id: editingPageId || `p_${Date.now()}`,
-            emoji: document.getElementById("fPageEmoji").value.trim() || "📄",
+            emoji: document.getElementById("fPageEmoji").value.trim() || "folder",
             name,
-            content: document.getElementById("fPageContent").value.trim()
+            content: document.getElementById("fPageContent").value.trim(),
+            cards: existing && Array.isArray(existing.cards) ? existing.cards : []
           };
           if (editingPageId) {
             const idx = appState.pages.findIndex((p) => p.id === editingPageId);
             if (idx !== -1) appState.pages[idx] = payload;
           } else {
             appState.pages.push(payload);
+            selectedPageForCards = payload.id;
           }
           editingPageId = null;
           await persistState();
@@ -2178,26 +2682,132 @@
           const pid = btn.getAttribute("data-del-page");
           appState.pages = appState.pages.filter((p) => p.id !== pid);
           if (editingPageId === pid) editingPageId = null;
+          if (selectedPageForCards === pid) selectedPageForCards = appState.pages[0]?.id || "";
           await persistState();
           renderAll();
           showToast("تم حذف الصفحة");
         });
       });
 
+      // Sub-cards inside other pages
+      const pageSelect = document.getElementById("selectPageForCards");
+      if (pageSelect) {
+        pageSelect.addEventListener("change", (e) => {
+          selectedPageForCards = e.target.value;
+          editingSubCardId = null;
+          renderMainContent();
+        });
+      }
+
+      const subCardForm = document.getElementById("adminSubCardForm");
+      if (subCardForm) {
+        subCardForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const page = appState.pages.find((p) => p.id === selectedPageForCards);
+          if (!page) return;
+          if (!Array.isArray(page.cards)) page.cards = [];
+          const payload = {
+            id: editingSubCardId || `sc_${Date.now()}`,
+            emoji: document.getElementById("fSubCardEmoji").value.trim() || "star",
+            title: document.getElementById("fSubCardTitle").value.trim(),
+            content: document.getElementById("fSubCardContent").value.trim(),
+            span: document.getElementById("fSubCardSpan").value
+          };
+          if (editingSubCardId) {
+            const idx = page.cards.findIndex((c) => c.id === editingSubCardId);
+            if (idx !== -1) page.cards[idx] = payload;
+          } else {
+            page.cards.push(payload);
+          }
+          editingSubCardId = null;
+          await persistState();
+          renderMainContent();
+          showToast("تم حفظ المربع داخل الصفحة");
+        });
+      }
+
+      const cancelSubBtn = document.getElementById("cancelSubCardBtn");
+      if (cancelSubBtn) {
+        cancelSubBtn.addEventListener("click", () => {
+          editingSubCardId = null;
+          renderMainContent();
+        });
+      }
+
+      main.querySelectorAll("[data-edit-subcard]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          editingSubCardId = btn.getAttribute("data-edit-subcard");
+          renderMainContent();
+        });
+      });
+
+      main.querySelectorAll("[data-del-subcard]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const scid = btn.getAttribute("data-del-subcard");
+          const page = appState.pages.find((p) => p.id === selectedPageForCards);
+          if (!page) return;
+          page.cards = (page.cards || []).filter((c) => c.id !== scid);
+          if (editingSubCardId === scid) editingSubCardId = null;
+          await persistState();
+          renderMainContent();
+          showToast("تم حذف المربع من الصفحة");
+        });
+      });
+
+      // Updates Message Form
+      const updatesForm = document.getElementById("adminUpdatesForm");
+      if (updatesForm) {
+        updatesForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const text = document.getElementById("fUpdatesText").value.trim();
+          if (!text) return;
+          appState.updatesMessage = { text, active: true };
+          updatesCollapsed = false;
+          await persistState();
+          renderUpdatesBanner();
+          showToast("تم إرسال رسالة التحديثات للجميع");
+        });
+      }
+
+      const removeUpdatesBtn = document.getElementById("removeUpdatesBtn");
+      if (removeUpdatesBtn) {
+        removeUpdatesBtn.addEventListener("click", async () => {
+          appState.updatesMessage = { text: "", active: false };
+          await persistState();
+          renderUpdatesBanner();
+          renderMainContent();
+          showToast("تمت إزالة رسالة التحديثات");
+        });
+      }
+
+      // Site All-Texts Form
       const siteForm = document.getElementById("adminSiteForm");
       if (siteForm) {
         siteForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          appState.settings.brandTitle = document.getElementById("fBrandTitle").value.trim() || "Winter";
-          appState.settings.brandSubtitle = document.getElementById("fBrandSubtitle").value.trim() || "clans Login";
-          appState.settings.homePageName = document.getElementById("fHomePageName").value.trim() || "الصفحة الرئيسية";
-          appState.settings.navHome = document.getElementById("fNavHome").value.trim() || "Home";
-          appState.settings.navList = document.getElementById("fNavList").value.trim() || "List";
-          appState.settings.navTop = document.getElementById("fNavTop").value.trim() || "Top";
-          appState.settings.navSettings = document.getElementById("fNavSettings").value.trim() || "Settings";
+          const s = appState.settings;
+          s.brandTitle = document.getElementById("fBrandTitle").value.trim() || "Winter";
+          s.brandSubtitle = document.getElementById("fBrandSubtitle").value.trim() || "clans Login";
+          s.loginUserPlaceholder = document.getElementById("fLoginUserPh").value.trim() || "Username";
+          s.loginPassPlaceholder = document.getElementById("fLoginPassPh").value.trim() || "Password";
+          s.loginBtnText = document.getElementById("fLoginBtnTxt").value.trim() || "Login";
+          s.homePageName = document.getElementById("fHomePageName").value.trim() || "الصفحة الرئيسية";
+          s.itexPageName = document.getElementById("fItexPageName").value.trim() || "iTeX";
+          s.logoutText = document.getElementById("fLogoutText").value.trim() || "تسجيل الخروج";
+          s.searchPlaceholder = document.getElementById("fSearchPh").value.trim() || "Search...";
+          s.navHome = document.getElementById("fNavHome").value.trim() || "Home";
+          s.navList = document.getElementById("fNavList").value.trim() || "List";
+          s.navTop = document.getElementById("fNavTop").value.trim() || "Top";
+          s.navSettings = document.getElementById("fNavSettings").value.trim() || "Settings";
+          s.whoAmITitle = document.getElementById("fWhoAmITitle").value.trim() || "Who Am I";
+          s.whoAmILabelName = document.getElementById("fWhoName").value.trim() || "الاسم";
+          s.whoAmILabelRating = document.getElementById("fWhoRating").value.trim() || "التقييم";
+          s.whoAmILabelInteraction = document.getElementById("fWhoInter").value.trim() || "التفاعل";
+          s.rewardsTitle = document.getElementById("fRewardsTitle").value.trim() || "المكافآت";
           await persistState();
+          renderLoginBranding();
           renderAll();
-          showToast("تم تحديث مسميات الموقع");
+          showToast("تم تحديث جميع نصوص الموقع");
         });
       }
     }
