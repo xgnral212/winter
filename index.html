@@ -64,6 +64,134 @@
       --logo-filter: none;
     }
 
+    body.mode-dark {
+      --bg-grad-1: #0b1118;
+      --bg-grad-2: #131e2b;
+      --bg-grad-3: #0f1823;
+      --surface: linear-gradient(180deg, rgba(24, 35, 48, 0.88) 0%, rgba(18, 27, 38, 0.82) 100%);
+      --surface-solid: rgba(20, 30, 42, 0.96);
+      --surface-soft: rgba(30, 44, 60, 0.78);
+      --sidebar-bg: linear-gradient(180deg, rgba(18, 27, 38, 0.94) 0%, rgba(13, 20, 29, 0.92) 100%);
+      --border: rgba(120, 175, 220, 0.22);
+      --border-outer: rgba(110, 168, 214, 0.25);
+      --border-strong: rgba(125, 185, 232, 0.45);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(120, 175, 220, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(120, 175, 220, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --text-main: #edf5fc;
+      --text-muted: #9eb7cc;
+      --accent-dark: #d7ecfc;
+      --accent-pill: linear-gradient(180deg, rgba(66, 126, 172, 0.45) 0%, rgba(45, 96, 138, 0.45) 100%);
+      --badge-bg: rgba(108, 173, 218, 0.22);
+      --badge-text: #bfe1fa;
+    }
+
+    body.theme-golden.mode-dark {
+      --bg-grad-1: #141009;
+      --bg-grad-2: #211a0e;
+      --bg-grad-3: #1a140b;
+      --surface: linear-gradient(180deg, rgba(36, 29, 17, 0.88) 0%, rgba(27, 21, 12, 0.84) 100%);
+      --surface-solid: rgba(31, 25, 15, 0.96);
+      --surface-soft: rgba(48, 38, 22, 0.78);
+      --sidebar-bg: linear-gradient(180deg, rgba(28, 22, 13, 0.94) 0%, rgba(20, 16, 9, 0.92) 100%);
+      --border: rgba(214, 184, 118, 0.24);
+      --border-outer: rgba(214, 184, 118, 0.25);
+      --border-strong: rgba(224, 188, 110, 0.48);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(214, 184, 118, 0.2), inset 0 1px 0 rgba(255, 245, 220, 0.08);
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(214, 184, 118, 0.18), inset 0 1px 0 rgba(255, 245, 220, 0.06);
+      --text-main: #fbf3e1;
+      --text-muted: #cbb893;
+      --accent-dark: #fae6b8;
+      --accent-pill: linear-gradient(180deg, rgba(166, 126, 46, 0.42) 0%, rgba(128, 94, 28, 0.42) 100%);
+      --badge-bg: rgba(214, 172, 82, 0.22);
+      --badge-text: #f6dc9f;
+    }
+
+    body.mode-dark .topbar {
+      background: rgba(12, 18, 26, 0.55);
+    }
+
+    body.mode-dark .login-card {
+      background: linear-gradient(180deg, rgba(24, 35, 48, 0.9) 0%, rgba(16, 24, 34, 0.88) 100%);
+      border-color: rgba(130, 180, 220, 0.25);
+    }
+
+    body.mode-dark .login-title,
+    body.mode-dark .login-subtitle {
+      color: #edf5fc;
+    }
+
+    /* Voting / Poll Cards */
+    .poll-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(15px, 2.2vw, 22px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .poll-option-btn {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-outer);
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'Tajawal', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+      transition: border-color 0.2s, transform 0.12s;
+    }
+
+    .poll-option-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .poll-option-btn.voted {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px var(--badge-bg);
+    }
+
+    .poll-progress-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      background: var(--accent-pill);
+      opacity: 0.55;
+      z-index: 0;
+      transition: width 0.35s ease;
+    }
+
+    .poll-option-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .poll-option-stats {
+      position: relative;
+      z-index: 1;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -1202,6 +1330,21 @@
       .bento-card { min-height: 125px; border-radius: 18px; }
       .admin-grid { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 380px) {
+      .login-card { padding: 22px 14px 24px; border-radius: 22px; }
+      .login-title { font-size: 25px; }
+      .top-nav-btn { padding: 5px 8px; font-size: 11.5px; min-height: 36px; }
+      .pro-icon-inline { width: 18px; height: 18px; }
+      .content-wrap { padding: 10px 10px 28px; }
+      .panel-card { padding: 12px; border-radius: 18px; }
+      .bento-card { padding: 12px; }
+    }
+
+    @media (min-width: 1600px) {
+      .content-wrap { max-width: 1680px; }
+      .sidebar { width: 245px; }
+    }
   </style>
 </head>
 <body>
@@ -1273,7 +1416,7 @@
         <div class="topbar-left">
           <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Menu">☰</button>
           <div class="search-box">
-            <span style="opacity:0.65;">🔍</span>
+            <span class="pro-icon-inline" id="topIconSearch" style="width:18px; height:18px;"></span>
             <input id="searchInput" type="text" placeholder="Search..." />
           </div>
         </div>
@@ -1301,6 +1444,7 @@
             <span class="pro-icon-inline" id="topIconSettings"></span>
             <span id="navLabelSettings">Settings</span>
           </button>
+
         </nav>
       </header>
 
@@ -1382,8 +1526,20 @@
       "✅", "❌", "⚠️", "ℹ️", "🔍", "💡", "🧠", "👑", "🦅", "🐺"
     ];
 
+    Object.assign(PRO_ICONS, {
+      "search": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gSrc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="11" cy="11" r="6.5" fill="url(#gSrc)" fill-opacity="0.35" stroke="var(--svg-stroke)" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="var(--svg-stroke)" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      "moon": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gMun" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="url(#gMun)" stroke="var(--svg-stroke)" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+      "sun": `<svg viewBox="0 0 24 24"><defs><linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--svg-c1)"/><stop offset="100%" stop-color="var(--svg-c3)"/></linearGradient></defs><circle cx="12" cy="12" r="4.8" fill="url(#gSun)" stroke="var(--svg-stroke)" stroke-width="1.3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linecap="round"/></svg>`
+    });
+
+    let _svgUid = 0;
     function renderIcon(iconKeyOrEmoji) {
-      if (PRO_ICONS[iconKeyOrEmoji]) return PRO_ICONS[iconKeyOrEmoji];
+      if (PRO_ICONS[iconKeyOrEmoji]) {
+        const uid = ++_svgUid;
+        return PRO_ICONS[iconKeyOrEmoji]
+          .replace(/id="([^"]+)"/g, `id="$1_${uid}"`)
+          .replace(/url\(#([^)]+)\)/g, `url(#$1_${uid})`);
+      }
       return `<span>${escapeHtml(iconKeyOrEmoji || "✨")}</span>`;
     }
 
@@ -1407,7 +1563,7 @@
         <div class="emoji-picker-box" data-picker-target="${escapeHtml(targetInputId)}">
           ${proKeys.map((k) => `
             <button type="button" class="emoji-pick-btn ${selectedValue === k ? "selected" : ""}" data-pick-val="${escapeHtml(k)}" title="${escapeHtml(k)}">
-              ${PRO_ICONS[k]}
+              ${renderIcon(k)}
             </button>
           `).join("")}
         </div>
@@ -1428,13 +1584,17 @@
           loginPassPlaceholder: "Password",
           loginBtnText: "Login",
           homePageName: "الصفحة الرئيسية",
+          homePageEmoji: "home",
           itexPageName: "iTeX",
+          itexPageEmoji: "crown",
           logoutText: "تسجيل الخروج",
           whoAmITitle: "Who Am I",
           whoAmILabelName: "الاسم",
           whoAmILabelRating: "التقييم",
           whoAmILabelInteraction: "التفاعل",
           rewardsTitle: "المكافآت",
+          winterBadgeIcon: "snowflake",
+          goldenBadgeIcon: "star",
           searchPlaceholder: "Search...",
           navHome: "Home",
           navList: "List",
@@ -1525,15 +1685,34 @@
       const target = document.body;
       const rgb1 = hexToRgb(c1);
       const rgb2 = hexToRgb(c2);
-      target.style.setProperty("--bg-grad-1", mixHex(c1, "#ffffff", 0.80));
-      target.style.setProperty("--bg-grad-2", mixHex(c2, "#ffffff", 0.65));
-      target.style.setProperty("--bg-grad-3", mixHex(c1, "#ffffff", 0.72));
-      target.style.setProperty("--surface", `linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.18) 100%)`);
-      target.style.setProperty("--sidebar-bg", `linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.16) 100%)`);
+      const isDark = target.classList.contains("mode-dark");
+      if (isDark) {
+        target.style.setProperty("--bg-grad-1", mixHex(c1, "#0b1118", 0.84));
+        target.style.setProperty("--bg-grad-2", mixHex(c2, "#121b26", 0.76));
+        target.style.setProperty("--bg-grad-3", mixHex(c1, "#0d141d", 0.80));
+        target.style.setProperty("--surface", `linear-gradient(180deg, rgba(22, 32, 44, 0.90) 0%, rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.16) 100%)`);
+        target.style.setProperty("--surface-solid", `rgba(20, 29, 40, 0.96)`);
+        target.style.setProperty("--sidebar-bg", `linear-gradient(180deg, rgba(18, 27, 38, 0.94) 0%, rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.16) 100%)`);
+        target.style.setProperty("--border", `rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.28)`);
+        target.style.setProperty("--text-main", "#eef5fc");
+        target.style.setProperty("--text-muted", mixHex(c1, "#d0dfed", 0.7));
+        target.style.setProperty("--accent-dark", mixHex(c1, "#ffffff", 0.65));
+        target.style.setProperty("--accent-pill", `linear-gradient(180deg, rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.36), rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.38))`);
+      } else {
+        target.style.setProperty("--bg-grad-1", mixHex(c1, "#ffffff", 0.80));
+        target.style.setProperty("--bg-grad-2", mixHex(c2, "#ffffff", 0.65));
+        target.style.setProperty("--bg-grad-3", mixHex(c1, "#ffffff", 0.72));
+        target.style.setProperty("--surface", `linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.22) 100%)`);
+        target.style.setProperty("--surface-solid", `rgba(255, 255, 255, 0.94)`);
+        target.style.setProperty("--sidebar-bg", `linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.18) 100%)`);
+        target.style.setProperty("--border", `rgba(255, 255, 255, 0.9)`);
+        target.style.setProperty("--text-main", mixHex(c2, "#1a2530", 0.78));
+        target.style.setProperty("--text-muted", mixHex(c2, "#4a5c6e", 0.65));
+        target.style.setProperty("--accent-dark", mixHex(c2, "#000000", 0.4));
+        target.style.setProperty("--accent-pill", `linear-gradient(180deg, ${mixHex(c1, "#ffffff", 0.58)}, ${mixHex(c2, "#ffffff", 0.42)})`);
+      }
       target.style.setProperty("--accent-1", c1);
       target.style.setProperty("--accent-2", c2);
-      target.style.setProperty("--accent-dark", mixHex(c2, "#000000", 0.4));
-      target.style.setProperty("--accent-pill", `linear-gradient(180deg, ${mixHex(c1, "#ffffff", 0.58)}, ${mixHex(c2, "#ffffff", 0.42)})`);
       target.style.setProperty("--surface-soft", `rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.18)`);
       target.style.setProperty("--border-outer", `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.48)`);
       target.style.setProperty("--border-strong", `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.78)`);
@@ -1553,7 +1732,8 @@
 
     function clearCustomColors() {
       const props = [
-        "--bg-grad-1", "--bg-grad-2", "--bg-grad-3", "--surface", "--sidebar-bg",
+        "--bg-grad-1", "--bg-grad-2", "--bg-grad-3", "--surface", "--surface-solid", "--sidebar-bg",
+        "--border", "--text-main", "--text-muted",
         "--accent-1", "--accent-2", "--accent-dark", "--accent-pill", "--surface-soft",
         "--border-outer", "--border-strong", "--shadow-card", "--shadow-soft",
         "--badge-bg", "--badge-text", "--svg-c1", "--svg-c2",
@@ -1583,7 +1763,7 @@
         settings: { ...def.settings, ...(raw.settings || {}) },
         users: { ...def.users, ...(raw.users || {}) },
         cards: Array.isArray(raw.cards) ? raw.cards : def.cards,
-        pages: Array.isArray(raw.pages) ? raw.pages.map((p) => ({ ...p, cards: Array.isArray(p.cards) ? p.cards : [] })) : def.pages
+        pages: Array.isArray(raw.pages) ? raw.pages.map((p) => ({ ...p, pageType: p.pageType || "normal", cards: Array.isArray(p.cards) ? p.cards : [], polls: Array.isArray(p.polls) ? p.polls.map((pl) => ({ ...pl, options: Array.isArray(pl.options) ? pl.options : [], votes: pl.votes || {} })) : [] })) : def.pages
       };
       if (!Array.isArray(merged.settings.listFilters) || merged.settings.listFilters.length === 0) {
         merged.settings.listFilters = def.settings.listFilters;
@@ -1669,10 +1849,35 @@
       return appState.users[currentUser] || null;
     }
 
+    function getMemberBadgeIcon(member) {
+      if (member && member.customBadgeIcon) return member.customBadgeIcon;
+      const s = appState.settings;
+      return (member && member.type === "golden")
+        ? (s.goldenBadgeIcon || "star")
+        : (s.winterBadgeIcon || "snowflake");
+    }
+
+    function getDarkPref() {
+      const user = getUserObj();
+      if (user && typeof user.darkMode === "boolean") return user.darkMode;
+      try { return localStorage.getItem("winter_dark_mode") === "1"; } catch (_) { return false; }
+    }
+
+    function updateDarkModeUI() {
+      const isDark = document.body.classList.contains("mode-dark");
+      const lightBtn = document.getElementById("setLightModeBtn");
+      const darkBtn = document.getElementById("setDarkModeBtn");
+      if (lightBtn) lightBtn.style.outline = !isDark ? "2px solid var(--accent-2)" : "none";
+      if (darkBtn) darkBtn.style.outline = isDark ? "2px solid var(--accent-2)" : "none";
+    }
+
     function applyUserTheme() {
       const user = getUserObj();
       const isGold = user && user.type === "golden";
+      const isDark = getDarkPref();
       document.body.classList.toggle("theme-golden", isGold);
+      document.body.classList.toggle("mode-dark", isDark);
+      updateDarkModeUI();
       document.getElementById("sidebarLogoImg").src = isGold ? LOGOS.golden : LOGOS.winter;
       document.getElementById("accountTierBadge").textContent = isGold ? "Golden Winter" : "Winter";
       if (user && user.customColors && user.customColors.c1 && user.customColors.c2) {
@@ -1744,7 +1949,7 @@
       let html = `
         <button class="sidebar-btn ${activeView === "home" ? "active" : ""}" data-nav="home" type="button">
           <span class="sidebar-btn-inner">
-            <span class="pro-icon-inline">${renderIcon("home")}</span>
+            <span class="pro-icon-inline">${renderIcon(s.homePageEmoji || "home")}</span>
             <span class="sidebar-btn-label">${escapeHtml(s.homePageName || "الصفحة الرئيسية")}</span>
           </span>
         </button>
@@ -1754,7 +1959,7 @@
         html += `
           <button class="sidebar-btn ${activeView === "itex" ? "active" : ""}" data-nav="itex" type="button">
             <span class="sidebar-btn-inner">
-              <span>👑</span>
+              <span class="pro-icon-inline">${renderIcon(s.itexPageEmoji || "crown")}</span>
               <span class="sidebar-btn-label">${escapeHtml(s.itexPageName || "iTeX")}</span>
             </span>
           </button>
@@ -1778,6 +1983,8 @@
 
     function renderTopbar() {
       const s = appState.settings;
+      const sIcon = document.getElementById("topIconSearch");
+      if (sIcon) sIcon.innerHTML = renderIcon("search");
       document.getElementById("topIconHome").innerHTML = renderIcon("home");
       document.getElementById("topIconList").innerHTML = renderIcon("list");
       document.getElementById("topIconTop").innerHTML = renderIcon("trophy");
@@ -1889,7 +2096,7 @@
             ${membersList.length ? membersList.map((m) => `
               <div class="reward-row">
                 <div class="reward-member">
-                  <span>${m.type === "golden" ? "🌟" : "❄️"}</span>
+                  <span class="pro-icon-inline">${renderIcon(getMemberBadgeIcon(m))}</span>
                   <span>${escapeHtml(m.username)}</span>
                 </div>
                 <span class="reward-badge">${escapeHtml(m.reward || "لا توجد مكافأة")}</span>
@@ -1914,7 +2121,7 @@
             ${members.map((m) => `
               <div class="reward-row">
                 <div class="reward-member">
-                  <span>${m.type === "golden" ? "👑" : "❄️"}</span>
+                  <span class="pro-icon-inline">${renderIcon(getMemberBadgeIcon(m))}</span>
                   <div>
                     <div>${escapeHtml(m.username)}</div>
                     <div style="font-size:12px; color:var(--text-muted); font-weight:500;">${escapeHtml(m.description || "—")}</div>
@@ -1966,6 +2173,14 @@
             </div>
           </div>
 
+          <div class="color-customizer-box" style="margin-bottom:14px;">
+            <h3 style="font-size:16px; font-weight:800;">🌓 مظهر الإضاءة (الوضع الليلي والنهاري)</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="setLightModeBtn" class="btn-secondary" type="button">☀️ الوضع النهاري (أبيض)</button>
+              <button id="setDarkModeBtn" class="btn-secondary" type="button">🌙 الوضع الليلي (أسود / Night)</button>
+            </div>
+          </div>
+
           <div class="color-customizer-box">
             <h3 style="font-size:16px; font-weight:800;">🎨 قائمة الألوان (تغيير لون الشعار والموقع والأيقونات)</h3>
             <p style="font-size:13px; color:var(--text-muted);">اختر لونين وسيتم تطبيقهما فوراً على الشعار والموقع والأيقونات والخلفيات:</p>
@@ -2003,15 +2218,54 @@
       const page = appState.pages.find((p) => p.id === pageId);
       if (!page) return renderHomeView();
       const pageCards = Array.isArray(page.cards) ? page.cards : [];
+      const polls = Array.isArray(page.polls) ? page.polls : [];
+
+      let pollsHtml = "";
+      if (page.pageType === "poll" || polls.length) {
+        pollsHtml = polls.length ? polls.map((pl) => {
+          const votesMap = pl.votes || {};
+          const totalVotes = Object.keys(votesMap).length;
+          const myVote = votesMap[currentUser] || null;
+          return `
+            <div class="poll-card">
+              <div class="card-head">
+                <div class="card-icon-badge">${renderIcon(pl.emoji || "target")}</div>
+                <div class="card-title">${escapeHtml(pl.question)}</div>
+                <span class="card-tag">${totalVotes} صوت</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${(pl.options || []).map((opt) => {
+                  const count = Object.values(votesMap).filter((v) => v === opt.id).length;
+                  const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                  const isMine = myVote === opt.id;
+                  return `
+                    <button type="button" class="poll-option-btn ${isMine ? "voted" : ""}" data-vote-page="${escapeHtml(page.id)}" data-vote-poll="${escapeHtml(pl.id)}" data-vote-opt="${escapeHtml(opt.id)}">
+                      <span class="poll-progress-fill" style="width:${pct}%;"></span>
+                      <span class="poll-option-content">
+                        <span class="pro-icon-inline">${renderIcon(opt.emoji || "star")}</span>
+                        <span>${escapeHtml(opt.text)} ${isMine ? "✓" : ""}</span>
+                      </span>
+                      <span class="poll-option-stats">${count} (${pct}%)</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="panel-card"><span class="card-empty-hint">لا توجد استطلاعات تصويت مضافة في هذه الصفحة بعد — يمكن لـ iTeX إضافتها من لوحته.</span></div>`;
+      }
+
       return `
         <div class="panel-card" style="margin-bottom:18px;">
           <div class="panel-header" style="margin-bottom:10px;">
             <h2 class="panel-title"><span class="pro-icon-inline">${renderIcon(page.emoji || "folder")}</span> ${escapeHtml(page.name)}</h2>
+            ${page.pageType === "poll" ? `<span class="card-tag">صفحة تصويت</span>` : ""}
           </div>
           <div class="card-body" style="font-size:15px;">
-            ${page.content ? escapeHtml(page.content) : '<span class="card-empty-hint">محتوى الصفحة فارغ حالياً — يمكن لـ iTeX تعديله أو إضافة مربعات لها من لوحته.</span>'}
+            ${page.content ? escapeHtml(page.content) : (page.pageType === "poll" ? "" : '<span class="card-empty-hint">محتوى الصفحة فارغ حالياً — يمكن لـ iTeX تعديله أو إضافة مربعات لها من لوحته.</span>')}
           </div>
         </div>
+        ${pollsHtml}
         ${pageCards.length ? `<div class="bento-grid">${renderCardsGrid(pageCards)}</div>` : ""}
       `;
     }
@@ -2060,6 +2314,11 @@
                 <label>المكافأة (تظهر في خانة المكافآت)</label>
                 <input id="fUserReward" type="text" placeholder="مثال: 500 نقطة / وسام التميز" value="${escapeHtml(editUser ? editUser.reward : "")}" />
               </div>
+              <div class="field">
+                <label>أيقونة شارة العضو بالمكافآت (اختياري)</label>
+                <input id="fUserBadgeIcon" type="text" placeholder="اتركه فارغاً للافتراضي أو اختر من الأسفل" value="${escapeHtml(editUser ? (editUser.customBadgeIcon || "") : "")}" />
+                ${renderIconPickerHTML(editUser ? (editUser.customBadgeIcon || "") : "", "fUserBadgeIcon")}
+              </div>
               <div style="display:flex; gap:8px;">
                 <button class="btn-primary" type="submit" style="flex:1;">${editUser ? "حفظ التعديلات" : "إضافة الحساب"}</button>
                 ${editUser ? `<button id="cancelEditUserBtn" class="btn-secondary" type="button">إلغاء</button>` : ""}
@@ -2072,7 +2331,7 @@
                 ${usersList.map((u) => `
                   <div class="item-row">
                     <div class="item-row-info">
-                      <strong>${u.type === "golden" ? "🌟" : "❄️"} ${escapeHtml(u.username)} ${u.isAdmin ? "(المسؤول)" : ""}</strong>
+                      <strong style="display:flex; align-items:center; gap:6px;"><span class="pro-icon-inline">${renderIcon(getMemberBadgeIcon(u))}</span><span>${escapeHtml(u.username)} ${u.isAdmin ? "(المسؤول)" : ""}</span></strong>
                       <span style="font-size:12px; color:var(--text-muted);">النوع: ${u.type === "golden" ? "Golden Winter" : "Winter"} | الباسورد: ${escapeHtml(u.password)}</span>
                       <span style="font-size:12px; color:var(--text-muted);">التقييم: ${escapeHtml(u.rating || "—")} | التفاعل: ${escapeHtml(u.interaction || "—")} | المكافأة: ${escapeHtml(u.reward || "—")}</span>
                     </div>
@@ -2171,8 +2430,15 @@
                 ${renderIconPickerHTML(pageIcon, "fPageEmoji")}
               </div>
               <div class="field">
+                <label>نوع الصفحة</label>
+                <select id="fPageType">
+                  <option value="normal" ${!editPage || editPage.pageType !== "poll" ? "selected" : ""}>صفحة عادية (مربعات ومحتوى)</option>
+                  <option value="poll" ${editPage && editPage.pageType === "poll" ? "selected" : ""}>صفحة تصويت (استطلاعات)</option>
+                </select>
+              </div>
+              <div class="field">
                 <label>اسم الصفحة</label>
-                <input id="fPageName" type="text" placeholder="مثال: القوانين / الفعاليات" value="${escapeHtml(editPage ? editPage.name : "")}" required />
+                <input id="fPageName" type="text" placeholder="مثال: القوانين / تصويت الأسبوع" value="${escapeHtml(editPage ? editPage.name : "")}" required />
               </div>
               <div class="field">
                 <label>النص الرئيسي للصفحة</label>
@@ -2205,6 +2471,44 @@
               </div>
             </div>
           </div>
+
+          ${appState.pages.some((p) => p.pageType === "poll") ? `
+            <div class="form-box" style="margin-top:16px;">
+              <h3>🗳️ إدارة التصويتات داخل صفحات التصويت</h3>
+              <form id="adminPollForm" class="admin-grid">
+                <div class="field">
+                  <label>اختر صفحة التصويت</label>
+                  <select id="fPollPageId">
+                    ${appState.pages.filter((p) => p.pageType === "poll").map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>سؤال التصويت</label>
+                  <input id="fPollQuestion" type="text" placeholder="مثال: ما أفضل فعالية قادمة؟" required />
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label>خيارات التصويت (اكتب كل خيار في سطر جديد)</label>
+                  <textarea id="fPollOptions" placeholder="بطولة الشتاء&#10;تحدي الفرق&#10;توزيع الجوائز" required></textarea>
+                </div>
+                <div>
+                  <button class="btn-primary" type="submit">إضافة تصويت للصفحة</button>
+                </div>
+              </form>
+              <div class="item-list" style="margin-top:8px;">
+                ${appState.pages.filter((p) => p.pageType === "poll").flatMap((p) => (p.polls || []).map((pl) => `
+                  <div class="item-row">
+                    <div class="item-row-info">
+                      <strong>🗳️ ${escapeHtml(pl.question)} (${escapeHtml(p.name)})</strong>
+                      <span style="font-size:12px; color:var(--text-muted);">الأصوات: ${Object.keys(pl.votes || {}).length} | الخيارات: ${(pl.options || []).map((o) => o.text).join(" ، ")}</span>
+                    </div>
+                    <div class="item-row-actions">
+                      <button class="btn-danger" data-del-poll-page="${escapeHtml(p.id)}" data-del-poll-id="${escapeHtml(pl.id)}" type="button">حذف التصويت</button>
+                    </div>
+                  </div>
+                `)).join("")}
+              </div>
+            </div>
+          ` : ""}
 
           ${appState.pages.length ? `
             <div class="form-box" style="margin-top:16px;">
@@ -2298,7 +2602,17 @@
               <div class="field"><label>حقل كلمة المرور (Login)</label><input id="fLoginPassPh" type="text" value="${escapeHtml(s.loginPassPlaceholder)}" required /></div>
               <div class="field"><label>نص زر الدخول</label><input id="fLoginBtnTxt" type="text" value="${escapeHtml(s.loginBtnText)}" required /></div>
               <div class="field"><label>اسم الصفحة الرئيسية (اليسار)</label><input id="fHomePageName" type="text" value="${escapeHtml(s.homePageName)}" required /></div>
+              <div class="field">
+                <label>أيقونة / إيموجي الصفحة الرئيسية</label>
+                <input id="fHomePageEmoji" type="text" value="${escapeHtml(s.homePageEmoji || "home")}" />
+                ${renderIconPickerHTML(s.homePageEmoji || "home", "fHomePageEmoji")}
+              </div>
               <div class="field"><label>اسم لوحة iTeX (اليسار)</label><input id="fItexPageName" type="text" value="${escapeHtml(s.itexPageName)}" required /></div>
+              <div class="field">
+                <label>أيقونة / إيموجي صفحة iTeX</label>
+                <input id="fItexPageEmoji" type="text" value="${escapeHtml(s.itexPageEmoji || "crown")}" />
+                ${renderIconPickerHTML(s.itexPageEmoji || "crown", "fItexPageEmoji")}
+              </div>
               <div class="field"><label>نص زر تسجيل الخروج</label><input id="fLogoutText" type="text" value="${escapeHtml(s.logoutText)}" required /></div>
               <div class="field"><label>نص مربع البحث</label><input id="fSearchPh" type="text" value="${escapeHtml(s.searchPlaceholder)}" required /></div>
               <div class="field"><label>زر Home العلوي</label><input id="fNavHome" type="text" value="${escapeHtml(s.navHome)}" required /></div>
@@ -2310,8 +2624,35 @@
               <div class="field"><label>تسمية (التقييم)</label><input id="fWhoRating" type="text" value="${escapeHtml(s.whoAmILabelRating)}" required /></div>
               <div class="field"><label>تسمية (التفاعل)</label><input id="fWhoInter" type="text" value="${escapeHtml(s.whoAmILabelInteraction)}" required /></div>
               <div class="field"><label>عنوان خانة المكافآت</label><input id="fRewardsTitle" type="text" value="${escapeHtml(s.rewardsTitle)}" required /></div>
+              <div class="field">
+                <label>أيقونة حساب Winter العادي (بالمكافآت)</label>
+                <input id="fWinterBadgeIcon" type="text" value="${escapeHtml(s.winterBadgeIcon || "snowflake")}" />
+                ${renderIconPickerHTML(s.winterBadgeIcon || "snowflake", "fWinterBadgeIcon")}
+              </div>
+              <div class="field">
+                <label>أيقونة حساب Golden Winter (بالمكافآت)</label>
+                <input id="fGoldenBadgeIcon" type="text" value="${escapeHtml(s.goldenBadgeIcon || "star")}" />
+                ${renderIconPickerHTML(s.goldenBadgeIcon || "star", "fGoldenBadgeIcon")}
+              </div>
             </div>
-            <button class="btn-primary" type="submit">حفظ جميع النصوص والعناوين</button>
+            <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-outer);">
+              <h4 style="font-size:14.5px; font-weight:800; margin-bottom:10px;">📋 تغيير أسماء محتويات قائمة List</h4>
+              <div class="admin-grid">
+                ${(s.listFilters || []).map((f, idx) => `
+                  <div class="form-box" style="padding:12px;">
+                    <div class="field">
+                      <label>اسم العنصر #${idx + 1} (${escapeHtml(f.id)})</label>
+                      <input class="f-list-label" data-list-idx="${idx}" type="text" value="${escapeHtml(f.label)}" required />
+                    </div>
+                    <div class="field">
+                      <label>نص الشارة الجانبية (اختياري)</label>
+                      <input class="f-list-badge" data-list-idx="${idx}" type="text" value="${escapeHtml(f.badge || "")}" placeholder="فارغ أو نص مختصر" />
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" style="margin-top:10px;">حفظ جميع النصوص والعناوين</button>
           </form>
         `;
       }
@@ -2402,6 +2743,16 @@
       renderAll();
       showToast(`أهلاً بك ${currentUser}`);
     });
+
+    async function setDarkMode(enableDark) {
+      if (currentUser && appState.users[currentUser]) {
+        appState.users[currentUser].darkMode = enableDark;
+        await persistState();
+      }
+      try { localStorage.setItem("winter_dark_mode", enableDark ? "1" : "0"); } catch (_) {}
+      applyUserTheme();
+      showToast(enableDark ? "تم تفعيل الوضع الليلي" : "تم تفعيل الوضع النهاري");
+    }
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       currentUser = null;
@@ -2495,6 +2846,11 @@
         });
       }
 
+      const setLightBtn = document.getElementById("setLightModeBtn");
+      const setDarkBtn = document.getElementById("setDarkModeBtn");
+      if (setLightBtn) setLightBtn.addEventListener("click", () => setDarkMode(false));
+      if (setDarkBtn) setDarkBtn.addEventListener("click", () => setDarkMode(true));
+
       const resetColorsBtn = document.getElementById("resetUserColorsBtn");
       if (resetColorsBtn) {
         resetColorsBtn.addEventListener("click", async () => {
@@ -2542,7 +2898,8 @@
             description: document.getElementById("fUserDesc").value.trim(),
             rating: document.getElementById("fUserRating").value.trim(),
             interaction: document.getElementById("fUserInteraction").value.trim(),
-            reward: document.getElementById("fUserReward").value.trim()
+            reward: document.getElementById("fUserReward").value.trim(),
+            customBadgeIcon: document.getElementById("fUserBadgeIcon").value.trim()
           };
           editingUsername = null;
           await persistState();
@@ -2643,10 +3000,12 @@
           const existing = editingPageId ? appState.pages.find((p) => p.id === editingPageId) : null;
           const payload = {
             id: editingPageId || `p_${Date.now()}`,
+            pageType: document.getElementById("fPageType").value || "normal",
             emoji: document.getElementById("fPageEmoji").value.trim() || "folder",
             name,
             content: document.getElementById("fPageContent").value.trim(),
-            cards: existing && Array.isArray(existing.cards) ? existing.cards : []
+            cards: existing && Array.isArray(existing.cards) ? existing.cards : [],
+            polls: existing && Array.isArray(existing.polls) ? existing.polls : []
           };
           if (editingPageId) {
             const idx = appState.pages.findIndex((p) => p.id === editingPageId);
@@ -2792,7 +3151,9 @@
           s.loginPassPlaceholder = document.getElementById("fLoginPassPh").value.trim() || "Password";
           s.loginBtnText = document.getElementById("fLoginBtnTxt").value.trim() || "Login";
           s.homePageName = document.getElementById("fHomePageName").value.trim() || "الصفحة الرئيسية";
+          s.homePageEmoji = document.getElementById("fHomePageEmoji").value.trim() || "home";
           s.itexPageName = document.getElementById("fItexPageName").value.trim() || "iTeX";
+          s.itexPageEmoji = document.getElementById("fItexPageEmoji").value.trim() || "crown";
           s.logoutText = document.getElementById("fLogoutText").value.trim() || "تسجيل الخروج";
           s.searchPlaceholder = document.getElementById("fSearchPh").value.trim() || "Search...";
           s.navHome = document.getElementById("fNavHome").value.trim() || "Home";
@@ -2804,12 +3165,81 @@
           s.whoAmILabelRating = document.getElementById("fWhoRating").value.trim() || "التقييم";
           s.whoAmILabelInteraction = document.getElementById("fWhoInter").value.trim() || "التفاعل";
           s.rewardsTitle = document.getElementById("fRewardsTitle").value.trim() || "المكافآت";
+          s.winterBadgeIcon = document.getElementById("fWinterBadgeIcon").value.trim() || "snowflake";
+          s.goldenBadgeIcon = document.getElementById("fGoldenBadgeIcon").value.trim() || "star";
+          document.querySelectorAll(".f-list-label").forEach((inp) => {
+            const idx = Number(inp.getAttribute("data-list-idx"));
+            if (s.listFilters[idx]) s.listFilters[idx].label = inp.value.trim() || s.listFilters[idx].label;
+          });
+          document.querySelectorAll(".f-list-badge").forEach((inp) => {
+            const idx = Number(inp.getAttribute("data-list-idx"));
+            if (s.listFilters[idx]) s.listFilters[idx].badge = inp.value.trim();
+          });
           await persistState();
           renderLoginBranding();
           renderAll();
           showToast("تم تحديث جميع نصوص الموقع");
         });
       }
+
+      // Poll creation & deletion in iTeX panel
+      const pollForm = document.getElementById("adminPollForm");
+      if (pollForm) {
+        pollForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const pid = document.getElementById("fPollPageId").value;
+          const page = appState.pages.find((p) => p.id === pid);
+          if (!page) return;
+          const question = document.getElementById("fPollQuestion").value.trim();
+          const lines = document.getElementById("fPollOptions").value.split("\n").map((x) => x.trim()).filter(Boolean);
+          if (!question || lines.length < 2) {
+            showToast("أدخل سؤالاً وخيارين على الأقل");
+            return;
+          }
+          if (!Array.isArray(page.polls)) page.polls = [];
+          page.polls.push({
+            id: `pl_${Date.now()}`,
+            emoji: "target",
+            question,
+            options: lines.map((txt, idx) => ({ id: `opt_${idx}_${Date.now()}`, text: txt, emoji: "star" })),
+            votes: {}
+          });
+          await persistState();
+          renderMainContent();
+          showToast("تمت إضافة التصويت بنجاح");
+        });
+      }
+
+      main.querySelectorAll("[data-del-poll-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pid = btn.getAttribute("data-del-poll-page");
+          const plid = btn.getAttribute("data-del-poll-id");
+          const page = appState.pages.find((p) => p.id === pid);
+          if (!page) return;
+          page.polls = (page.polls || []).filter((pl) => pl.id !== plid);
+          await persistState();
+          renderMainContent();
+          showToast("تم حذف التصويت");
+        });
+      });
+
+      // Member voting click handler
+      main.querySelectorAll("[data-vote-opt]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pid = btn.getAttribute("data-vote-page");
+          const plid = btn.getAttribute("data-vote-poll");
+          const optId = btn.getAttribute("data-vote-opt");
+          const page = appState.pages.find((p) => p.id === pid);
+          if (!page) return;
+          const poll = (page.polls || []).find((pl) => pl.id === plid);
+          if (!poll) return;
+          if (!poll.votes) poll.votes = {};
+          poll.votes[currentUser] = optId;
+          await persistState();
+          renderMainContent();
+          showToast("تم تسجيل تصويتك");
+        });
+      });
     }
 
     // ================= INIT =================
