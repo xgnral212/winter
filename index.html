@@ -3080,16 +3080,6 @@
       showToast(`أهلاً بك ${currentUser}`);
     });
 
-    async function setDarkMode(enableDark) {
-      if (currentUser && appState.users[currentUser]) {
-        appState.users[currentUser].darkMode = enableDark;
-        await persistState();
-      }
-      try { localStorage.setItem("winter_dark_mode", enableDark ? "1" : "0"); } catch (_) {}
-      applyUserTheme();
-      showToast(enableDark ? "تم تفعيل الوضع الليلي" : "تم تفعيل الوضع النهاري");
-    }
-
     document.getElementById("logoutBtn").addEventListener("click", () => {
       currentUser = null;
       closeMobileSidebar();
@@ -3219,6 +3209,14 @@
           const mid = btn.getAttribute("data-del-msg");
           appState.chat = (appState.chat || []).filter((m) => m.id !== mid);
           await persistState();
+          renderMainContent();
+        });
+      });
+
+      // Admin Tabs
+      main.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeAdminTab = btn.getAttribute("data-admin-tab");
           renderMainContent();
         });
       });
